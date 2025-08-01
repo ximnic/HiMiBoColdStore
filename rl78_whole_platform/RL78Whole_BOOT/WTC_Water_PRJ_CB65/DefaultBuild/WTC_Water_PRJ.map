@@ -1,0 +1,2481 @@
+
+
+
+78K0R Linker V1.80                            Date:26 Oct 2024 Page:   1
+
+Command:   -yD:\software\Renesas Electronics\CS+\CACX\Device\RL78\Device
+           file -_msgoff -dDr\indoor_flash_map.dr -oDefaultBuild\WTC_Wat
+           er_PRJ.lmf -go04h,3FE00h,0 -gb1E5FE8H -mi0 -s -pDefaultBuild\
+           WTC_Water_PRJ.map D:\software\Renesas Electronics\CS+\CACX\CA
+           78K0R\V1.72\lib78k0r\s0rlle.rel DefaultBuild\r_main.rel Defau
+           ltBuild\r_systeminit.rel DefaultBuild\r_cg_cgc.rel DefaultBui
+           ld\r_cg_cgc_user.rel DefaultBuild\r_cg_port.rel DefaultBuild\
+           r_cg_port_user.rel DefaultBuild\r_cg_serial.rel DefaultBuild\
+           r_cg_serial_user.rel DefaultBuild\r_cg_adc.rel DefaultBuild\r
+           _cg_adc_user.rel DefaultBuild\r_cg_timer.rel DefaultBuild\r_c
+           g_timer_user.rel DefaultBuild\r_cg_wdt.rel DefaultBuild\r_cg_
+           wdt_user.rel DefaultBuild\CRC16.rel DefaultBuild\EepVal1.rel 
+           DefaultBuild\ResourceMap.rel DefaultBuild\Sensors.rel Default
+           Build\SysTimer.rel DefaultBuild\DIO.rel DefaultBuild\SerialDl
+           l1.rel DefaultBuild\BitIO.rel DefaultBuild\ErrorManager.rel D
+           efaultBuild\PmvBsp.rel DefaultBuild\ChInvCompDriver.rel Defau
+           ltBuild\ModbusCommDrv.rel DefaultBuild\MDMAKE.rel DefaultBuil
+           d\RunStsMk.rel DefaultBuild\IndoorProxy.rel DefaultBuild\Indo
+           orInfo.rel DefaultBuild\IndoorErrorManager.rel DefaultBuild\O
+           utdoorProxy.rel DefaultBuild\OtherLoadControl.rel DefaultBuil
+           d\FuzzyProtect.rel DefaultBuild\EEV_Control.rel DefaultBuild\
+           SEEV_Control.rel DefaultBuild\Heater.rel DefaultBuild\WaterFl
+           ow.rel DefaultBuild\Pump.rel DefaultBuild\WinterDefrostCheck.
+           rel DefaultBuild\RS_Defrost.rel DefaultBuild\RS_ErrOrOff.rel 
+           DefaultBuild\RS_Initial.rel DefaultBuild\RS_Normal.rel Defaul
+           tBuild\RS_OilReturn.rel DefaultBuild\RS_Startup.rel DefaultBu
+           ild\RS_ThermOff.rel DefaultBuild\INVCompLmtManager.rel Defaul
+           tBuild\LineCommDriver.rel DefaultBuild\AppConfig.rel DefaultB
+           uild\Modbus_Rtu.rel DefaultBuild\FanControl.rel DefaultBuild\
+           CoilSwControl.rel DefaultBuild\PCComDrv.rel DefaultBuild\PCCo
+           m.rel DefaultBuild\CopTest.rel DefaultBuild\TM1650.rel Defaul
+           tBuild\PCBTest.rel DefaultBuild\NumProcess.rel DefaultBuild\D
+           cPump.rel DefaultBuild\JudgeTerminalType.rel DefaultBuild\SV_
+           Control.rel DefaultBuild\WaterSterilized.rel DefaultBuild\Com
+           pCommBsp.rel DefaultBuild\USer_SysLock_Lg.rel DefaultBuild\De
+           w_point_temp.rel -bUser\pfdl.lib -bUser\ControlAlgWTC.lib -bU
+           ser\PmvDriverWTC.lib -bcl0rame.lib -bcl0rme.lib -bcl0rmfe.lib
+            -iD:\software\Renesas Electronics\CS+\CACX\CA78K0R\V1.72\lib
+           78k0r ..\boot\DefaultBuild\boot.lmf
+Para-file:
+Out-file:  DefaultBuild\WTC_Water_PRJ.lmf
+Map-file:  DefaultBuild\WTC_Water_PRJ.map
+Direc-file:Dr\indoor_flash_map.dr
+Directive: ;***********************************************************
+           ; DISCLAIMER                                                
+           ; This software is supplied by Renesas Electronics          
+           ; Corporation and is only intended for use with Renesas     
+           ; products. No other uses are authorized. This software is  
+           ; owned by Renesas Electronics Corporation and is protected 
+           ; under all applicable laws, including copyright laws.      
+           ; THIS SOFTWARE IS PROVIDED "AS IS" AND RENESAS MAKES NO    
+           ; WARRANTIES REGARDING THIS SOFTWARE, WHETHER EXPRESS,      
+           ; IMPLIED OR STATUTORY, INCLUDING BUT NOT LIMITED TO        
+           ; WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR   
+           ; PURPOSE AND NON-INFRINGEMENT. ALL SUCH WARRANTIES ARE     
+           ; EXPRESSLY DISCLAIMED. TO THE MAXIMUM EXTENT PERMITTED NOT 
+           ; PROHIBITED BY LAW, NEITHER RENESAS ELECTRONICS CORPORATION
+           ; NOR ANY OF ITS AFFILIATED COMPANIES SHALL BE LIABLE FOR   
+           ; ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL
+           ; DAMAGES FOR ANY REASON RELATED TO THIS SOFTWARE, EVEN IF  
+           ; RENESAS OR ITS AFFILIATES HAVE BEEN ADVISED OF THE        
+           ; POSSIBILITY OF SUCH DAMAGES.                              
+           ; Renesas reserves the right, without notice, to make       
+           ; changes to this software and to discontinue the           
+           ; availability of this software. By using this software,    
+           ; you agree to the additional terms and conditions found    
+           ; by accessing the following link:                          
+           ; http://www.renesas.com/disclaimer                         
+           ;                                                           
+           ; Copyright (C) 2011 Renesas Electronics Corporation.       
+           ; All rights reserved.                                      
+           ;***********************************************************
+           ;***********************************************************
+           ; File Name     : r_fsl_praxis01_flash_map.dr               
+           ; Version       : 1.00                                      
+           ; Device(s)     : RL78/G13   ( R5F100LEA )                  
+           ; Tool-Chain    : CubeSuite+ ( V1.01 )                      
+           ; OS            : none                                      
+           ; H/W Platform  : QB-R5F100LE-TB                            
+           ; Description   : This is the main tutorial code.           
+           ; Operation     :                                           
+           ; Limitations   : FSL AN-sample.                            
+           ;***********************************************************
+           ;***********************************************************
+           ; History       : Version Description                       
+           ;               : 09.29.2011 1.00 First Release             
+           ;***********************************************************
+           ;
+           ;***********************************************************
+           ; Redefined RAM area
+           ;***********************************************************
+           ; ----------------------------------------------------------
+           ; Redefined default data segment RAM
+           ; ----------------------------------------------------------
+           ;MEMORY RAM:( 0FEF00H, 0E1FH )
+           ; ----------------------------------------------------------
+           ; Define new memory entry for saddr area
+           ; ----------------------------------------------------------
+           ;MEMORY RAM_SADDR : (  0FFD1FH, 0001C0H  )
+           ; ----------------------------------------------------------
+           ; Redefined default data segment RAM
+           ; ----------------------------------------------------------
+           ;MEMORY RAM:( 0FF000H, 0E20H )
+           MEMORY RAM: ( 0FB300H, 4A50H )
+           ; ----------------------------------------------------------
+           ; Define new memory entry for saddr area
+           ; ----------------------------------------------------------
+           MEMORY RAM_SADDR : ( 0FFE20H, 0000E0H )
+           
+
+
+*** Link information ***
+
+   194 output segment(s)
+1A337H byte(s) real data
+ 39557 symbol(s) defined
+
+
+*** Memory map ***
+
+
+  SPACE=REGULAR
+
+  MEMORY=ROM
+  BASE ADDRESS=00000H   SIZE=40000H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+         @@VECT00                     00000H    00002H  CSEG AT
+                  @@VECT00 boot.lmf
+                                      00000H    00002H
+         @@CNST                       00002H    00000H  CSEG AT
+                  @@CNST   boot.lmf
+                                      00002H    00000H
+         @@CALT                       00002H    00000H  CSEG AT
+                  @@CALT   boot.lmf
+                                      00002H    00000H
+         ??NMIROM                     00002H    00002H  CSEG AT
+                  ??NMIROM boot.lmf
+                                      00002H    00002H
+         @@VECT04                     00004H    00002H  CSEG AT
+                  @@VECT04 boot.lmf
+                                      00004H    00002H
+         @@VECT06                     00006H    00002H  CSEG AT
+                  @@VECT06 boot.lmf
+                                      00006H    00002H
+         @@VECT08                     00008H    00002H  CSEG AT
+                  @@VECT08 boot.lmf
+                                      00008H    00002H
+         @@VECT0A                     0000AH    00002H  CSEG AT
+                  @@VECT0A boot.lmf
+                                      0000AH    00002H
+         @@VECT0C                     0000CH    00002H  CSEG AT
+                  @@VECT0C boot.lmf
+                                      0000CH    00002H
+         @@VECT0E                     0000EH    00002H  CSEG AT
+                  @@VECT0E boot.lmf
+                                      0000EH    00002H
+         @@VECT10                     00010H    00002H  CSEG AT
+                  @@VECT10 boot.lmf
+                                      00010H    00002H
+         @@VECT12                     00012H    00002H  CSEG AT
+                  @@VECT12 boot.lmf
+                                      00012H    00002H
+         @@VECT14                     00014H    00002H  CSEG AT
+                  @@VECT14 boot.lmf
+                                      00014H    00002H
+         @@VECT16                     00016H    00002H  CSEG AT
+                  @@VECT16 boot.lmf
+                                      00016H    00002H
+         @@VECT18                     00018H    00002H  CSEG AT
+                  @@VECT18 boot.lmf
+                                      00018H    00002H
+         @@VECT1A                     0001AH    00002H  CSEG AT
+                  @@VECT1A boot.lmf
+                                      0001AH    00002H
+         @@VECT1C                     0001CH    00002H  CSEG AT
+                  @@VECT1C boot.lmf
+                                      0001CH    00002H
+         @@VECT1E                     0001EH    00002H  CSEG AT
+                  @@VECT1E boot.lmf
+                                      0001EH    00002H
+         @@VECT20                     00020H    00002H  CSEG AT
+                  @@VECT20 boot.lmf
+                                      00020H    00002H
+         @@VECT22                     00022H    00002H  CSEG AT
+                  @@VECT22 boot.lmf
+                                      00022H    00002H
+         @@VECT24                     00024H    00002H  CSEG AT
+                  @@VECT24 boot.lmf
+                                      00024H    00002H
+         @@VECT26                     00026H    00002H  CSEG AT
+                  @@VECT26 boot.lmf
+                                      00026H    00002H
+         @@VECT28                     00028H    00002H  CSEG AT
+                  @@VECT28 boot.lmf
+                                      00028H    00002H
+         @@VECT2A                     0002AH    00002H  CSEG AT
+                  @@VECT2A boot.lmf
+                                      0002AH    00002H
+         @@VECT2C                     0002CH    00002H  CSEG AT
+                  @@VECT2C boot.lmf
+                                      0002CH    00002H
+         @@VECT2E                     0002EH    00002H  CSEG AT
+                  @@VECT2E boot.lmf
+                                      0002EH    00002H
+         @@VECT30                     00030H    00002H  CSEG AT
+                  @@VECT30 boot.lmf
+                                      00030H    00002H
+         @@VECT32                     00032H    00002H  CSEG AT
+                  @@VECT32 boot.lmf
+                                      00032H    00002H
+         @@VECT34                     00034H    00002H  CSEG AT
+                  @@VECT34 boot.lmf
+                                      00034H    00002H
+         @@VECT36                     00036H    00002H  CSEG AT
+                  @@VECT36 boot.lmf
+                                      00036H    00002H
+         @@VECT38                     00038H    00002H  CSEG AT
+                  @@VECT38 boot.lmf
+                                      00038H    00002H
+         @@VECT3A                     0003AH    00002H  CSEG AT
+                  @@VECT3A boot.lmf
+                                      0003AH    00002H
+         @@VECT3C                     0003CH    00002H  CSEG AT
+                  @@VECT3C boot.lmf
+                                      0003CH    00002H
+         @@VECT3E                     0003EH    00002H  CSEG AT
+                  @@VECT3E boot.lmf
+                                      0003EH    00002H
+         @@VECT40                     00040H    00002H  CSEG AT
+                  @@VECT40 boot.lmf
+                                      00040H    00002H
+         @@VECT42                     00042H    00002H  CSEG AT
+                  @@VECT42 boot.lmf
+                                      00042H    00002H
+         @@VECT44                     00044H    00002H  CSEG AT
+                  @@VECT44 boot.lmf
+                                      00044H    00002H
+         @@VECT46                     00046H    00002H  CSEG AT
+                  @@VECT46 boot.lmf
+                                      00046H    00002H
+         @@VECT48                     00048H    00002H  CSEG AT
+                  @@VECT48 boot.lmf
+                                      00048H    00002H
+         @@VECT4A                     0004AH    00002H  CSEG AT
+                  @@VECT4A boot.lmf
+                                      0004AH    00002H
+         @@VECT4C                     0004CH    00002H  CSEG AT
+                  @@VECT4C boot.lmf
+                                      0004CH    00002H
+         @@VECT4E                     0004EH    00002H  CSEG AT
+                  @@VECT4E boot.lmf
+                                      0004EH    00002H
+         @@VECT50                     00050H    00002H  CSEG AT
+                  @@VECT50 boot.lmf
+                                      00050H    00002H
+         @@VECT52                     00052H    00002H  CSEG AT
+                  @@VECT52 boot.lmf
+                                      00052H    00002H
+         @@VECT54                     00054H    00002H  CSEG AT
+                  @@VECT54 boot.lmf
+                                      00054H    00002H
+         @@VECT56                     00056H    00002H  CSEG AT
+                  @@VECT56 boot.lmf
+                                      00056H    00002H
+         @@VECT58                     00058H    00002H  CSEG AT
+                  @@VECT58 boot.lmf
+                                      00058H    00002H
+         @@VECT5A                     0005AH    00002H  CSEG AT
+                  @@VECT5A boot.lmf
+                                      0005AH    00002H
+         @@VECT5C                     0005CH    00002H  CSEG AT
+                  @@VECT5C boot.lmf
+                                      0005CH    00002H
+         @@VECT5E                     0005EH    00002H  CSEG AT
+                  @@VECT5E boot.lmf
+                                      0005EH    00002H
+         @@VECT60                     00060H    00002H  CSEG AT
+                  @@VECT60 boot.lmf
+                                      00060H    00002H
+         @@VECT62                     00062H    00002H  CSEG AT
+                  @@VECT62 boot.lmf
+                                      00062H    00002H
+         @@VECT64                     00064H    00002H  CSEG AT
+                  @@VECT64 boot.lmf
+                                      00064H    00002H
+         @@VECT66                     00066H    00002H  CSEG AT
+                  @@VECT66 boot.lmf
+                                      00066H    00002H
+         @@VECT68                     00068H    00002H  CSEG AT
+                  @@VECT68 boot.lmf
+                                      00068H    00002H
+         @@VECT6A                     0006AH    00002H  CSEG AT
+                  @@VECT6A boot.lmf
+                                      0006AH    00002H
+         @@VECT6C                     0006CH    00002H  CSEG AT
+                  @@VECT6C boot.lmf
+                                      0006CH    00002H
+         @@VECT6E                     0006EH    00002H  CSEG AT
+                  @@VECT6E boot.lmf
+                                      0006EH    00002H
+         @@VECT70                     00070H    00002H  CSEG AT
+                  @@VECT70 boot.lmf
+                                      00070H    00002H
+         @@VECT72                     00072H    00002H  CSEG AT
+                  @@VECT72 boot.lmf
+                                      00072H    00002H
+         @@VECT74                     00074H    00002H  CSEG AT
+                  @@VECT74 boot.lmf
+                                      00074H    00002H
+         @@VECT76                     00076H    00002H  CSEG AT
+                  @@VECT76 boot.lmf
+                                      00076H    00002H
+         @@VECT78                     00078H    00002H  CSEG AT
+                  @@VECT78 boot.lmf
+                                      00078H    00002H
+         @@VECT7A                     0007AH    00002H  CSEG AT
+                  @@VECT7A boot.lmf
+                                      0007AH    00002H
+         @@VECT7C                     0007CH    00002H  CSEG AT
+                  @@VECT7C boot.lmf
+                                      0007CH    00002H
+         @@VECT7E                     0007EH    00002H  CSEG AT
+                  @@VECT7E boot.lmf
+                                      0007EH    00002H
+* gap *                               00080H    00040H
+         ?CSEGOB0                     000C0H    00004H  CSEG AT
+                  ?CSEGOB0 boot.lmf
+                                      000C0H    00004H
+         @@CODE                       000C4H    00000H  CSEG AT
+                  @@CODE   boot.lmf
+                                      000C4H    00000H
+         @@BASE                       000C4H    00000H  CSEG AT
+                  @@BASE   boot.lmf
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00004H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C4H    00004H
+         @@CNSTL                      000C8H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG AT
+                  @@CNSTL  boot.lmf
+                                      000C8H    00000H
+         @@R_INIT                     000C8H    00000H  CSEG AT
+                  @@R_INIT boot.lmf
+                                      000C8H    00000H
+         @@RLINIT                     000C8H    00000H  CSEG AT
+                  @@RLINIT boot.lmf
+                                      000C8H    00000H
+         @@R_INIS                     000C8H    00000H  CSEG AT
+                  @@R_INIS boot.lmf
+                                      000C8H    00000H
+* gap *                               000C8H    00006H
+         ?OCDSTAD                     000CEH    0000AH  CSEG AT
+                  ?OCDSTAD boot.lmf
+                                      000CEH    0000AH
+         @@LCODE                      000D8H    00107H  CSEG AT
+                  @@LCODE  boot.lmf
+                                      000D8H    00107H
+         @@CODEL                      001DFH    006CFH  CSEG AT
+                  @@CODEL  boot.lmf
+                                      001DFH    006CFH
+         FSL_FCD                      008AEH    000ADH  CSEG AT
+                  FSL_FCD  boot.lmf
+                                      008AEH    000ADH
+* gap *                               0095BH    00001H
+         FSL_BCD                      0095CH    00100H  CSEG AT
+                  FSL_BCD  boot.lmf
+                                      0095CH    00100H
+         FSL_RCD                      00A5CH    00042H  CSEG AT
+                  FSL_RCD  boot.lmf
+                                      00A5CH    00042H
+         PFDL_COD                     00A9EH    00097H  CSEG AT
+                  PFDL_COD boot.lmf
+                                      00A9EH    00097H
+         @@LCODEL                     00B35H    00045H  CSEG AT
+                  @@LCODEL boot.lmf
+                                      00B35H    00045H
+* gap *                               00B7AH    01286H
+         ??OCDROM                     01E00H    00200H  CSEG AT
+                  ??OCDROM boot.lmf
+                                      01E00H    00200H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  @cstarte   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_main     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_systeminit
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_cgc   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_cgc_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_port
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_port_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_serial
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_serial_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_adc   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_adc_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_timer
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_timer_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_wdt   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  r_cg_wdt_user
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  CRC16      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  EepVal1    02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  ResourceMap
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  Sensors    02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  SysTimer   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  DIO        02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  SerialDll1
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  BitIO      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  ErrorManager
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  PmvBsp     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  ChInvCompDriver
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  ModbusCommDrv
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  MDMAKE     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RunStsMk   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  IndoorProxy
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  IndoorInfo
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  IndoorErrorManager
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  OutdoorProxy
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  OtherLoadControl
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  FuzzyProtect
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  EEV_Control
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  SEEV_Control
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  Heater     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  WaterFlow
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  Pump       02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  WinterDefrostCheck
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_Defrost
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_ErrOrOff
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_Initial
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_Normal
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_OilReturn
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_Startup
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  RS_ThermOff
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  INVCompLmtManager
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  LineCommDriver
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  AppConfig
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  Modbus_Rtu
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  FanControl
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  CoilSwControl
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  PCComDrv   02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  PCCom      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  CopTest    02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  TM1650     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  PCBTest    02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  NumProcess
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  DcPump     02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  JudgeTerminalType
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  SV_Control
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  WaterSterilized
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  CompCommBsp
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  USer_SysLock_Lg
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  Dew_point_temp
+                                      02000H    00000H
+         @ECNSTL                      02000H    00000H  CSEG PAGE64KP
+                  @ECNSTL  PmvDriverWTC
+                                      02000H    00000H
+         @ERLINIT                     02000H    00000H  CSEG UNIT64KP
+                  @ERLINIT @cstarte   02000H    00000H
+                  @ERLINIT r_main     02000H    00000H
+                  @ERLINIT r_systeminit
+                                      02000H    00000H
+                  @ERLINIT r_cg_cgc   02000H    00000H
+                  @ERLINIT r_cg_cgc_user
+                                      02000H    00000H
+                  @ERLINIT r_cg_port
+                                      02000H    00000H
+                  @ERLINIT r_cg_port_user
+                                      02000H    00000H
+                  @ERLINIT r_cg_serial
+                                      02000H    00000H
+                  @ERLINIT r_cg_serial_user
+                                      02000H    00000H
+                  @ERLINIT r_cg_adc   02000H    00000H
+                  @ERLINIT r_cg_adc_user
+                                      02000H    00000H
+                  @ERLINIT r_cg_timer
+                                      02000H    00000H
+                  @ERLINIT r_cg_timer_user
+                                      02000H    00000H
+                  @ERLINIT r_cg_wdt   02000H    00000H
+                  @ERLINIT r_cg_wdt_user
+                                      02000H    00000H
+                  @ERLINIT CRC16      02000H    00000H
+                  @ERLINIT EepVal1    02000H    00000H
+                  @ERLINIT ResourceMap
+                                      02000H    00000H
+                  @ERLINIT Sensors    02000H    00000H
+                  @ERLINIT SysTimer   02000H    00000H
+                  @ERLINIT DIO        02000H    00000H
+                  @ERLINIT SerialDll1
+                                      02000H    00000H
+                  @ERLINIT BitIO      02000H    00000H
+                  @ERLINIT ErrorManager
+                                      02000H    00000H
+                  @ERLINIT PmvBsp     02000H    00000H
+                  @ERLINIT ChInvCompDriver
+                                      02000H    00000H
+                  @ERLINIT ModbusCommDrv
+                                      02000H    00000H
+                  @ERLINIT MDMAKE     02000H    00000H
+                  @ERLINIT RunStsMk   02000H    00000H
+                  @ERLINIT IndoorProxy
+                                      02000H    00000H
+                  @ERLINIT IndoorInfo
+                                      02000H    00000H
+                  @ERLINIT IndoorErrorManager
+                                      02000H    00000H
+                  @ERLINIT OutdoorProxy
+                                      02000H    00000H
+                  @ERLINIT OtherLoadControl
+                                      02000H    00000H
+                  @ERLINIT FuzzyProtect
+                                      02000H    00000H
+                  @ERLINIT EEV_Control
+                                      02000H    00000H
+                  @ERLINIT SEEV_Control
+                                      02000H    00000H
+                  @ERLINIT Heater     02000H    00000H
+                  @ERLINIT WaterFlow
+                                      02000H    00000H
+                  @ERLINIT Pump       02000H    00000H
+                  @ERLINIT WinterDefrostCheck
+                                      02000H    00000H
+                  @ERLINIT RS_Defrost
+                                      02000H    00000H
+                  @ERLINIT RS_ErrOrOff
+                                      02000H    00000H
+                  @ERLINIT RS_Initial
+                                      02000H    00000H
+                  @ERLINIT RS_Normal
+                                      02000H    00000H
+                  @ERLINIT RS_OilReturn
+                                      02000H    00000H
+                  @ERLINIT RS_Startup
+                                      02000H    00000H
+                  @ERLINIT RS_ThermOff
+                                      02000H    00000H
+                  @ERLINIT INVCompLmtManager
+                                      02000H    00000H
+                  @ERLINIT LineCommDriver
+                                      02000H    00000H
+                  @ERLINIT AppConfig
+                                      02000H    00000H
+                  @ERLINIT Modbus_Rtu
+                                      02000H    00000H
+                  @ERLINIT FanControl
+                                      02000H    00000H
+                  @ERLINIT CoilSwControl
+                                      02000H    00000H
+                  @ERLINIT PCComDrv   02000H    00000H
+                  @ERLINIT PCCom      02000H    00000H
+                  @ERLINIT CopTest    02000H    00000H
+                  @ERLINIT TM1650     02000H    00000H
+                  @ERLINIT PCBTest    02000H    00000H
+                  @ERLINIT NumProcess
+                                      02000H    00000H
+                  @ERLINIT DcPump     02000H    00000H
+                  @ERLINIT JudgeTerminalType
+                                      02000H    00000H
+                  @ERLINIT SV_Control
+                                      02000H    00000H
+                  @ERLINIT WaterSterilized
+                                      02000H    00000H
+                  @ERLINIT CompCommBsp
+                                      02000H    00000H
+                  @ERLINIT USer_SysLock_Lg
+                                      02000H    00000H
+                  @ERLINIT Dew_point_temp
+                                      02000H    00000H
+                  @ERLINIT ControlAlgWTC
+                                      02000H    00000H
+                  @ERLINIT PmvDriverWTC
+                                      02000H    00000H
+                  @ERLINIT @rome      02000H    00000H
+         @ER_INIS                     02000H    00000H  CSEG UNIT64KP
+                  @ER_INIS @cstarte   02000H    00000H
+                  @ER_INIS r_main     02000H    00000H
+                  @ER_INIS r_systeminit
+                                      02000H    00000H
+                  @ER_INIS r_cg_cgc   02000H    00000H
+                  @ER_INIS r_cg_cgc_user
+                                      02000H    00000H
+                  @ER_INIS r_cg_port
+                                      02000H    00000H
+                  @ER_INIS r_cg_port_user
+                                      02000H    00000H
+                  @ER_INIS r_cg_serial
+                                      02000H    00000H
+                  @ER_INIS r_cg_serial_user
+                                      02000H    00000H
+                  @ER_INIS r_cg_adc   02000H    00000H
+                  @ER_INIS r_cg_adc_user
+                                      02000H    00000H
+                  @ER_INIS r_cg_timer
+                                      02000H    00000H
+                  @ER_INIS r_cg_timer_user
+                                      02000H    00000H
+                  @ER_INIS r_cg_wdt   02000H    00000H
+                  @ER_INIS r_cg_wdt_user
+                                      02000H    00000H
+                  @ER_INIS CRC16      02000H    00000H
+                  @ER_INIS EepVal1    02000H    00000H
+                  @ER_INIS ResourceMap
+                                      02000H    00000H
+                  @ER_INIS Sensors    02000H    00000H
+                  @ER_INIS SysTimer   02000H    00000H
+                  @ER_INIS DIO        02000H    00000H
+                  @ER_INIS SerialDll1
+                                      02000H    00000H
+                  @ER_INIS BitIO      02000H    00000H
+                  @ER_INIS ErrorManager
+                                      02000H    00000H
+                  @ER_INIS PmvBsp     02000H    00000H
+                  @ER_INIS ChInvCompDriver
+                                      02000H    00000H
+                  @ER_INIS ModbusCommDrv
+                                      02000H    00000H
+                  @ER_INIS MDMAKE     02000H    00000H
+                  @ER_INIS RunStsMk   02000H    00000H
+                  @ER_INIS IndoorProxy
+                                      02000H    00000H
+                  @ER_INIS IndoorInfo
+                                      02000H    00000H
+                  @ER_INIS IndoorErrorManager
+                                      02000H    00000H
+                  @ER_INIS OutdoorProxy
+                                      02000H    00000H
+                  @ER_INIS OtherLoadControl
+                                      02000H    00000H
+                  @ER_INIS FuzzyProtect
+                                      02000H    00000H
+                  @ER_INIS EEV_Control
+                                      02000H    00000H
+                  @ER_INIS SEEV_Control
+                                      02000H    00000H
+                  @ER_INIS Heater     02000H    00000H
+                  @ER_INIS WaterFlow
+                                      02000H    00000H
+                  @ER_INIS Pump       02000H    00000H
+                  @ER_INIS WinterDefrostCheck
+                                      02000H    00000H
+                  @ER_INIS RS_Defrost
+                                      02000H    00000H
+                  @ER_INIS RS_ErrOrOff
+                                      02000H    00000H
+                  @ER_INIS RS_Initial
+                                      02000H    00000H
+                  @ER_INIS RS_Normal
+                                      02000H    00000H
+                  @ER_INIS RS_OilReturn
+                                      02000H    00000H
+                  @ER_INIS RS_Startup
+                                      02000H    00000H
+                  @ER_INIS RS_ThermOff
+                                      02000H    00000H
+                  @ER_INIS INVCompLmtManager
+                                      02000H    00000H
+                  @ER_INIS LineCommDriver
+                                      02000H    00000H
+                  @ER_INIS AppConfig
+                                      02000H    00000H
+                  @ER_INIS Modbus_Rtu
+                                      02000H    00000H
+                  @ER_INIS FanControl
+                                      02000H    00000H
+                  @ER_INIS CoilSwControl
+                                      02000H    00000H
+                  @ER_INIS PCComDrv   02000H    00000H
+                  @ER_INIS PCCom      02000H    00000H
+                  @ER_INIS CopTest    02000H    00000H
+                  @ER_INIS TM1650     02000H    00000H
+                  @ER_INIS PCBTest    02000H    00000H
+                  @ER_INIS NumProcess
+                                      02000H    00000H
+                  @ER_INIS DcPump     02000H    00000H
+                  @ER_INIS JudgeTerminalType
+                                      02000H    00000H
+                  @ER_INIS SV_Control
+                                      02000H    00000H
+                  @ER_INIS WaterSterilized
+                                      02000H    00000H
+                  @ER_INIS CompCommBsp
+                                      02000H    00000H
+                  @ER_INIS USer_SysLock_Lg
+                                      02000H    00000H
+                  @ER_INIS Dew_point_temp
+                                      02000H    00000H
+                  @ER_INIS ControlAlgWTC
+                                      02000H    00000H
+                  @ER_INIS PmvDriverWTC
+                                      02000H    00000H
+                  @ER_INIS @rome      02000H    00000H
+         @EVECT00                     02000H    00004H  CSEG AT
+                  @EVECT00 @cstarte   02000H    00004H
+         @ECALT                       02004H    00000H  CSEG
+                  @ECALT   r_main     02004H    00000H
+                  @ECALT   r_systeminit
+                                      02004H    00000H
+                  @ECALT   r_cg_cgc   02004H    00000H
+                  @ECALT   r_cg_cgc_user
+                                      02004H    00000H
+                  @ECALT   r_cg_port
+                                      02004H    00000H
+                  @ECALT   r_cg_port_user
+                                      02004H    00000H
+                  @ECALT   r_cg_serial
+                                      02004H    00000H
+                  @ECALT   r_cg_serial_user
+                                      02004H    00000H
+                  @ECALT   r_cg_adc   02004H    00000H
+                  @ECALT   r_cg_adc_user
+                                      02004H    00000H
+                  @ECALT   r_cg_timer
+                                      02004H    00000H
+                  @ECALT   r_cg_timer_user
+                                      02004H    00000H
+                  @ECALT   r_cg_wdt   02004H    00000H
+                  @ECALT   r_cg_wdt_user
+                                      02004H    00000H
+                  @ECALT   CRC16      02004H    00000H
+                  @ECALT   EepVal1    02004H    00000H
+                  @ECALT   ResourceMap
+                                      02004H    00000H
+                  @ECALT   Sensors    02004H    00000H
+                  @ECALT   SysTimer   02004H    00000H
+                  @ECALT   DIO        02004H    00000H
+                  @ECALT   SerialDll1
+                                      02004H    00000H
+                  @ECALT   BitIO      02004H    00000H
+                  @ECALT   ErrorManager
+                                      02004H    00000H
+                  @ECALT   PmvBsp     02004H    00000H
+                  @ECALT   ChInvCompDriver
+                                      02004H    00000H
+                  @ECALT   ModbusCommDrv
+                                      02004H    00000H
+                  @ECALT   MDMAKE     02004H    00000H
+                  @ECALT   RunStsMk   02004H    00000H
+                  @ECALT   IndoorProxy
+                                      02004H    00000H
+                  @ECALT   IndoorInfo
+                                      02004H    00000H
+                  @ECALT   IndoorErrorManager
+                                      02004H    00000H
+                  @ECALT   OutdoorProxy
+                                      02004H    00000H
+                  @ECALT   OtherLoadControl
+                                      02004H    00000H
+                  @ECALT   FuzzyProtect
+                                      02004H    00000H
+                  @ECALT   EEV_Control
+                                      02004H    00000H
+                  @ECALT   SEEV_Control
+                                      02004H    00000H
+                  @ECALT   Heater     02004H    00000H
+                  @ECALT   WaterFlow
+                                      02004H    00000H
+                  @ECALT   Pump       02004H    00000H
+                  @ECALT   WinterDefrostCheck
+                                      02004H    00000H
+                  @ECALT   RS_Defrost
+                                      02004H    00000H
+                  @ECALT   RS_ErrOrOff
+                                      02004H    00000H
+                  @ECALT   RS_Initial
+                                      02004H    00000H
+                  @ECALT   RS_Normal
+                                      02004H    00000H
+                  @ECALT   RS_OilReturn
+                                      02004H    00000H
+                  @ECALT   RS_Startup
+                                      02004H    00000H
+                  @ECALT   RS_ThermOff
+                                      02004H    00000H
+                  @ECALT   INVCompLmtManager
+                                      02004H    00000H
+                  @ECALT   LineCommDriver
+                                      02004H    00000H
+                  @ECALT   AppConfig
+                                      02004H    00000H
+                  @ECALT   Modbus_Rtu
+                                      02004H    00000H
+                  @ECALT   FanControl
+                                      02004H    00000H
+                  @ECALT   CoilSwControl
+                                      02004H    00000H
+                  @ECALT   PCComDrv   02004H    00000H
+                  @ECALT   PCCom      02004H    00000H
+                  @ECALT   CopTest    02004H    00000H
+                  @ECALT   TM1650     02004H    00000H
+                  @ECALT   PCBTest    02004H    00000H
+                  @ECALT   NumProcess
+                                      02004H    00000H
+                  @ECALT   DcPump     02004H    00000H
+                  @ECALT   JudgeTerminalType
+                                      02004H    00000H
+                  @ECALT   SV_Control
+                                      02004H    00000H
+                  @ECALT   WaterSterilized
+                                      02004H    00000H
+                  @ECALT   CompCommBsp
+                                      02004H    00000H
+                  @ECALT   USer_SysLock_Lg
+                                      02004H    00000H
+                  @ECALT   Dew_point_temp
+                                      02004H    00000H
+                  @ECALT   ControlAlgWTC
+                                      02004H    00000H
+                  @ECALT   PmvDriverWTC
+                                      02004H    00000H
+         @ECODE                       02004H    00000H  CSEG
+                  @ECODE   r_main     02004H    00000H
+                  @ECODE   r_systeminit
+                                      02004H    00000H
+                  @ECODE   r_cg_cgc   02004H    00000H
+                  @ECODE   r_cg_cgc_user
+                                      02004H    00000H
+                  @ECODE   r_cg_port
+                                      02004H    00000H
+                  @ECODE   r_cg_port_user
+                                      02004H    00000H
+                  @ECODE   r_cg_serial
+                                      02004H    00000H
+                  @ECODE   r_cg_serial_user
+                                      02004H    00000H
+                  @ECODE   r_cg_adc   02004H    00000H
+                  @ECODE   r_cg_adc_user
+                                      02004H    00000H
+                  @ECODE   r_cg_timer
+                                      02004H    00000H
+                  @ECODE   r_cg_timer_user
+                                      02004H    00000H
+                  @ECODE   r_cg_wdt   02004H    00000H
+                  @ECODE   r_cg_wdt_user
+                                      02004H    00000H
+                  @ECODE   CRC16      02004H    00000H
+                  @ECODE   EepVal1    02004H    00000H
+                  @ECODE   ResourceMap
+                                      02004H    00000H
+                  @ECODE   Sensors    02004H    00000H
+                  @ECODE   SysTimer   02004H    00000H
+                  @ECODE   DIO        02004H    00000H
+                  @ECODE   SerialDll1
+                                      02004H    00000H
+                  @ECODE   BitIO      02004H    00000H
+                  @ECODE   ErrorManager
+                                      02004H    00000H
+                  @ECODE   PmvBsp     02004H    00000H
+                  @ECODE   ChInvCompDriver
+                                      02004H    00000H
+                  @ECODE   ModbusCommDrv
+                                      02004H    00000H
+                  @ECODE   MDMAKE     02004H    00000H
+                  @ECODE   RunStsMk   02004H    00000H
+                  @ECODE   IndoorProxy
+                                      02004H    00000H
+                  @ECODE   IndoorInfo
+                                      02004H    00000H
+                  @ECODE   IndoorErrorManager
+                                      02004H    00000H
+                  @ECODE   OutdoorProxy
+                                      02004H    00000H
+                  @ECODE   OtherLoadControl
+                                      02004H    00000H
+                  @ECODE   FuzzyProtect
+                                      02004H    00000H
+                  @ECODE   EEV_Control
+                                      02004H    00000H
+                  @ECODE   SEEV_Control
+                                      02004H    00000H
+                  @ECODE   Heater     02004H    00000H
+                  @ECODE   WaterFlow
+                                      02004H    00000H
+                  @ECODE   Pump       02004H    00000H
+                  @ECODE   WinterDefrostCheck
+                                      02004H    00000H
+                  @ECODE   RS_Defrost
+                                      02004H    00000H
+                  @ECODE   RS_ErrOrOff
+                                      02004H    00000H
+                  @ECODE   RS_Initial
+                                      02004H    00000H
+                  @ECODE   RS_Normal
+                                      02004H    00000H
+                  @ECODE   RS_OilReturn
+                                      02004H    00000H
+                  @ECODE   RS_Startup
+                                      02004H    00000H
+                  @ECODE   RS_ThermOff
+                                      02004H    00000H
+                  @ECODE   INVCompLmtManager
+                                      02004H    00000H
+                  @ECODE   LineCommDriver
+                                      02004H    00000H
+                  @ECODE   AppConfig
+                                      02004H    00000H
+                  @ECODE   Modbus_Rtu
+                                      02004H    00000H
+                  @ECODE   FanControl
+                                      02004H    00000H
+                  @ECODE   CoilSwControl
+                                      02004H    00000H
+                  @ECODE   PCComDrv   02004H    00000H
+                  @ECODE   PCCom      02004H    00000H
+                  @ECODE   CopTest    02004H    00000H
+                  @ECODE   TM1650     02004H    00000H
+                  @ECODE   PCBTest    02004H    00000H
+                  @ECODE   NumProcess
+                                      02004H    00000H
+                  @ECODE   DcPump     02004H    00000H
+                  @ECODE   JudgeTerminalType
+                                      02004H    00000H
+                  @ECODE   SV_Control
+                                      02004H    00000H
+                  @ECODE   WaterSterilized
+                                      02004H    00000H
+                  @ECODE   CompCommBsp
+                                      02004H    00000H
+                  @ECODE   USer_SysLock_Lg
+                                      02004H    00000H
+                  @ECODE   Dew_point_temp
+                                      02004H    00000H
+                  @ECODE   ControlAlgWTC
+                                      02004H    00000H
+                  @ECODE   PmvDriverWTC
+                                      02004H    00000H
+         @EBASE                       02004H    00000H  CSEG
+                  @EBASE   r_main     02004H    00000H
+                  @EBASE   r_systeminit
+                                      02004H    00000H
+                  @EBASE   r_cg_cgc   02004H    00000H
+                  @EBASE   r_cg_cgc_user
+                                      02004H    00000H
+                  @EBASE   r_cg_port
+                                      02004H    00000H
+                  @EBASE   r_cg_port_user
+                                      02004H    00000H
+                  @EBASE   r_cg_serial
+                                      02004H    00000H
+                  @EBASE   r_cg_serial_user
+                                      02004H    00000H
+                  @EBASE   r_cg_adc   02004H    00000H
+                  @EBASE   r_cg_adc_user
+                                      02004H    00000H
+                  @EBASE   r_cg_timer
+                                      02004H    00000H
+                  @EBASE   r_cg_timer_user
+                                      02004H    00000H
+                  @EBASE   r_cg_wdt   02004H    00000H
+                  @EBASE   r_cg_wdt_user
+                                      02004H    00000H
+                  @EBASE   CRC16      02004H    00000H
+                  @EBASE   EepVal1    02004H    00000H
+                  @EBASE   ResourceMap
+                                      02004H    00000H
+                  @EBASE   Sensors    02004H    00000H
+                  @EBASE   SysTimer   02004H    00000H
+                  @EBASE   DIO        02004H    00000H
+                  @EBASE   SerialDll1
+                                      02004H    00000H
+                  @EBASE   BitIO      02004H    00000H
+                  @EBASE   ErrorManager
+                                      02004H    00000H
+                  @EBASE   PmvBsp     02004H    00000H
+                  @EBASE   ChInvCompDriver
+                                      02004H    00000H
+                  @EBASE   ModbusCommDrv
+                                      02004H    00000H
+                  @EBASE   MDMAKE     02004H    00000H
+                  @EBASE   RunStsMk   02004H    00000H
+                  @EBASE   IndoorProxy
+                                      02004H    00000H
+                  @EBASE   IndoorInfo
+                                      02004H    00000H
+                  @EBASE   IndoorErrorManager
+                                      02004H    00000H
+                  @EBASE   OutdoorProxy
+                                      02004H    00000H
+                  @EBASE   OtherLoadControl
+                                      02004H    00000H
+                  @EBASE   FuzzyProtect
+                                      02004H    00000H
+                  @EBASE   EEV_Control
+                                      02004H    00000H
+                  @EBASE   SEEV_Control
+                                      02004H    00000H
+                  @EBASE   Heater     02004H    00000H
+                  @EBASE   WaterFlow
+                                      02004H    00000H
+                  @EBASE   Pump       02004H    00000H
+                  @EBASE   WinterDefrostCheck
+                                      02004H    00000H
+                  @EBASE   RS_Defrost
+                                      02004H    00000H
+                  @EBASE   RS_ErrOrOff
+                                      02004H    00000H
+                  @EBASE   RS_Initial
+                                      02004H    00000H
+                  @EBASE   RS_Normal
+                                      02004H    00000H
+                  @EBASE   RS_OilReturn
+                                      02004H    00000H
+                  @EBASE   RS_Startup
+                                      02004H    00000H
+                  @EBASE   RS_ThermOff
+                                      02004H    00000H
+                  @EBASE   INVCompLmtManager
+                                      02004H    00000H
+                  @EBASE   LineCommDriver
+                                      02004H    00000H
+                  @EBASE   AppConfig
+                                      02004H    00000H
+                  @EBASE   Modbus_Rtu
+                                      02004H    00000H
+                  @EBASE   FanControl
+                                      02004H    00000H
+                  @EBASE   CoilSwControl
+                                      02004H    00000H
+                  @EBASE   PCComDrv   02004H    00000H
+                  @EBASE   PCCom      02004H    00000H
+                  @EBASE   CopTest    02004H    00000H
+                  @EBASE   TM1650     02004H    00000H
+                  @EBASE   PCBTest    02004H    00000H
+                  @EBASE   NumProcess
+                                      02004H    00000H
+                  @EBASE   DcPump     02004H    00000H
+                  @EBASE   JudgeTerminalType
+                                      02004H    00000H
+                  @EBASE   SV_Control
+                                      02004H    00000H
+                  @EBASE   WaterSterilized
+                                      02004H    00000H
+                  @EBASE   CompCommBsp
+                                      02004H    00000H
+                  @EBASE   USer_SysLock_Lg
+                                      02004H    00000H
+                  @EBASE   Dew_point_temp
+                                      02004H    00000H
+                  @EBASE   ControlAlgWTC
+                                      02004H    00000H
+                  @EBASE   PmvDriverWTC
+                                      02004H    00000H
+* gap *                               02004H    00004H
+         @EVECT04                     02008H    00004H  CSEG AT
+                  @EVECT04 r_cg_wdt_user
+                                      02008H    00004H
+         @ECNSTL                      0200CH    00014H  CSEG PAGE64KP
+                  @ECNSTL  ControlAlgWTC
+                                      0200CH    00014H
+* gap *                               02020H    00008H
+         @EVECT14                     02028H    00008H  CSEG AT
+                  @EVECT14 r_cg_serial_user
+                                      02028H    00008H
+* gap *                               02030H    0000CH
+         @EVECT1E                     0203CH    00008H  CSEG AT
+                  @EVECT1E r_cg_serial_user
+                                      0203CH    00008H
+* gap *                               02044H    00004H
+         @EVECT24                     02048H    00008H  CSEG AT
+                  @EVECT24 r_cg_serial_user
+                                      02048H    00008H
+* gap *                               02050H    00008H
+         @EVECT2C                     02058H    00008H  CSEG AT
+                  @EVECT2C r_cg_timer_user
+                                      02058H    00008H
+* gap *                               02060H    00008H
+         @EVECT34                     02068H    00004H  CSEG AT
+                  @EVECT34 r_cg_adc_user
+                                      02068H    00004H
+         @ECNSTL                      0206CH    000CEH  CSEG PAGE64KP
+                  @ECNSTL  m_fcom5    0206CH    000CEH
+         @ECNSTL                      0213AH    00078H  CSEG PAGE64KP
+                  @ECNSTL  m_fexpx    0213AH    00078H
+         @ECNSTL                      021B2H    0001EH  CSEG PAGE64KP
+                  @ECNSTL  m_flogx    021B2H    0001EH
+         @ER_INIT                     021D0H    00C38H  CSEG UNIT64KP
+                  @ER_INIT @cstarte   021D0H    00000H
+                  @ER_INIT r_main     021D0H    0000AH
+                  @ER_INIT r_systeminit
+                                      021DAH    00000H
+                  @ER_INIT r_cg_cgc   021DAH    00000H
+                  @ER_INIT r_cg_cgc_user
+                                      021DAH    00000H
+                  @ER_INIT r_cg_port
+                                      021DAH    00000H
+                  @ER_INIT r_cg_port_user
+                                      021DAH    00000H
+                  @ER_INIT r_cg_serial
+                                      021DAH    00000H
+                  @ER_INIT r_cg_serial_user
+                                      021DAH    00000H
+                  @ER_INIT r_cg_adc   021DAH    00000H
+                  @ER_INIT r_cg_adc_user
+                                      021DAH    00002H
+                  @ER_INIT r_cg_timer
+                                      021DCH    00000H
+                  @ER_INIT r_cg_timer_user
+                                      021DCH    00004H
+                  @ER_INIT r_cg_wdt   021E0H    00000H
+                  @ER_INIT r_cg_wdt_user
+                                      021E0H    00000H
+                  @ER_INIT CRC16      021E0H    00000H
+                  @ER_INIT EepVal1    021E0H    00546H
+                  @ER_INIT ResourceMap
+                                      02726H    00000H
+                  @ER_INIT Sensors    02726H    00062H
+                  @ER_INIT SysTimer   02788H    00018H
+                  @ER_INIT DIO        027A0H    00060H
+                  @ER_INIT SerialDll1
+                                      02800H    00000H
+                  @ER_INIT BitIO      02800H    00000H
+                  @ER_INIT ErrorManager
+                                      02800H    00126H
+                  @ER_INIT PmvBsp     02926H    00000H
+                  @ER_INIT ChInvCompDriver
+                                      02926H    000C8H
+                  @ER_INIT ModbusCommDrv
+                                      029EEH    0000CH
+                  @ER_INIT MDMAKE     029FAH    00006H
+                  @ER_INIT RunStsMk   02A00H    00098H
+                  @ER_INIT IndoorProxy
+                                      02A98H    00000H
+                  @ER_INIT IndoorInfo
+                                      02A98H    00008H
+                  @ER_INIT IndoorErrorManager
+                                      02AA0H    00012H
+                  @ER_INIT OutdoorProxy
+                                      02AB2H    00006H
+                  @ER_INIT OtherLoadControl
+                                      02AB8H    0000AH
+                  @ER_INIT FuzzyProtect
+                                      02AC2H    0003EH
+                  @ER_INIT EEV_Control
+                                      02B00H    00046H
+                  @ER_INIT SEEV_Control
+                                      02B46H    00040H
+                  @ER_INIT Heater     02B86H    0000CH
+                  @ER_INIT WaterFlow
+                                      02B92H    00006H
+                  @ER_INIT Pump       02B98H    00008H
+                  @ER_INIT WinterDefrostCheck
+                                      02BA0H    00010H
+                  @ER_INIT RS_Defrost
+                                      02BB0H    00008H
+                  @ER_INIT RS_ErrOrOff
+                                      02BB8H    00000H
+                  @ER_INIT RS_Initial
+                                      02BB8H    00000H
+                  @ER_INIT RS_Normal
+                                      02BB8H    0001CH
+                  @ER_INIT RS_OilReturn
+                                      02BD4H    0000AH
+                  @ER_INIT RS_Startup
+                                      02BDEH    00020H
+                  @ER_INIT RS_ThermOff
+                                      02BFEH    00002H
+                  @ER_INIT INVCompLmtManager
+                                      02C00H    000AEH
+                  @ER_INIT LineCommDriver
+                                      02CAEH    0000CH
+                  @ER_INIT AppConfig
+                                      02CBAH    00002H
+                  @ER_INIT Modbus_Rtu
+                                      02CBCH    0002CH
+                  @ER_INIT FanControl
+                                      02CE8H    00010H
+                  @ER_INIT CoilSwControl
+                                      02CF8H    00008H
+                  @ER_INIT PCComDrv   02D00H    00000H
+                  @ER_INIT PCCom      02D00H    00046H
+                  @ER_INIT CopTest    02D46H    00000H
+                  @ER_INIT TM1650     02D46H    00022H
+                  @ER_INIT PCBTest    02D68H    00004H
+                  @ER_INIT NumProcess
+                                      02D6CH    00002H
+                  @ER_INIT DcPump     02D6EH    00002H
+                  @ER_INIT JudgeTerminalType
+                                      02D70H    00000H
+                  @ER_INIT SV_Control
+                                      02D70H    00008H
+                  @ER_INIT WaterSterilized
+                                      02D78H    00000H
+                  @ER_INIT CompCommBsp
+                                      02D78H    00000H
+                  @ER_INIT USer_SysLock_Lg
+                                      02D78H    00000H
+                  @ER_INIT Dew_point_temp
+                                      02D78H    00000H
+                  @ER_INIT ControlAlgWTC
+                                      02D78H    00000H
+                  @ER_INIT PmvDriverWTC
+                                      02D78H    00090H
+                  @ER_INIT @rome      02E08H    00000H
+* gap *                               02E08H    001F8H
+         @ECNST                       03000H    01728H  CSEG MIRRORP
+                  @ECNST   @cstarte   03000H    00000H
+                  @ECNST   r_main     03000H    00000H
+                  @ECNST   r_systeminit
+                                      03000H    00000H
+                  @ECNST   r_cg_cgc   03000H    00000H
+                  @ECNST   r_cg_cgc_user
+                                      03000H    00000H
+                  @ECNST   r_cg_port
+                                      03000H    00000H
+                  @ECNST   r_cg_port_user
+                                      03000H    00000H
+                  @ECNST   r_cg_serial
+                                      03000H    00000H
+                  @ECNST   r_cg_serial_user
+                                      03000H    00000H
+                  @ECNST   r_cg_adc   03000H    00000H
+                  @ECNST   r_cg_adc_user
+                                      03000H    0000AH
+                  @ECNST   r_cg_timer
+                                      0300AH    00000H
+                  @ECNST   r_cg_timer_user
+                                      0300AH    00014H
+                  @ECNST   r_cg_wdt   0301EH    00000H
+                  @ECNST   r_cg_wdt_user
+                                      0301EH    00000H
+                  @ECNST   CRC16      0301EH    00004H
+                  @ECNST   EepVal1    03022H    00018H
+                  @ECNST   ResourceMap
+                                      0303AH    00000H
+                  @ECNST   Sensors    0303AH    007D0H
+                  @ECNST   SysTimer   0380AH    00008H
+                  @ECNST   DIO        03812H    00000H
+                  @ECNST   SerialDll1
+                                      03812H    00000H
+                  @ECNST   BitIO      03812H    00000H
+                  @ECNST   ErrorManager
+                                      03812H    00000H
+                  @ECNST   PmvBsp     03812H    00000H
+                  @ECNST   ChInvCompDriver
+                                      03812H    00048H
+                  @ECNST   ModbusCommDrv
+                                      0385AH    00000H
+                  @ECNST   MDMAKE     0385AH    00000H
+                  @ECNST   RunStsMk   0385AH    00000H
+                  @ECNST   IndoorProxy
+                                      0385AH    00000H
+                  @ECNST   IndoorInfo
+                                      0385AH    00000H
+                  @ECNST   IndoorErrorManager
+                                      0385AH    00000H
+                  @ECNST   OutdoorProxy
+                                      0385AH    00000H
+                  @ECNST   OtherLoadControl
+                                      0385AH    0000EH
+                  @ECNST   FuzzyProtect
+                                      03868H    0000CH
+                  @ECNST   EEV_Control
+                                      03874H    0000CH
+                  @ECNST   SEEV_Control
+                                      03880H    0000CH
+                  @ECNST   Heater     0388CH    00000H
+                  @ECNST   WaterFlow
+                                      0388CH    00000H
+                  @ECNST   Pump       0388CH    00000H
+                  @ECNST   WinterDefrostCheck
+                                      0388CH    00000H
+                  @ECNST   RS_Defrost
+                                      0388CH    00000H
+                  @ECNST   RS_ErrOrOff
+                                      0388CH    00000H
+                  @ECNST   RS_Initial
+                                      0388CH    00000H
+                  @ECNST   RS_Normal
+                                      0388CH    00000H
+                  @ECNST   RS_OilReturn
+                                      0388CH    00000H
+                  @ECNST   RS_Startup
+                                      0388CH    00000H
+                  @ECNST   RS_ThermOff
+                                      0388CH    00000H
+                  @ECNST   INVCompLmtManager
+                                      0388CH    000D8H
+                  @ECNST   LineCommDriver
+                                      03964H    00180H
+                  @ECNST   AppConfig
+                                      03AE4H    00000H
+                  @ECNST   Modbus_Rtu
+                                      03AE4H    00014H
+                  @ECNST   FanControl
+                                      03AF8H    00000H
+                  @ECNST   CoilSwControl
+                                      03AF8H    00000H
+                  @ECNST   PCComDrv   03AF8H    00000H
+                  @ECNST   PCCom      03AF8H    00000H
+                  @ECNST   CopTest    03AF8H    00000H
+                  @ECNST   TM1650     03AF8H    00000H
+                  @ECNST   PCBTest    03AF8H    00000H
+                  @ECNST   NumProcess
+                                      03AF8H    00000H
+                  @ECNST   DcPump     03AF8H    00000H
+                  @ECNST   JudgeTerminalType
+                                      03AF8H    00000H
+                  @ECNST   SV_Control
+                                      03AF8H    00000H
+                  @ECNST   WaterSterilized
+                                      03AF8H    00000H
+                  @ECNST   CompCommBsp
+                                      03AF8H    00000H
+                  @ECNST   USer_SysLock_Lg
+                                      03AF8H    00000H
+                  @ECNST   Dew_point_temp
+                                      03AF8H    00000H
+                  @ECNST   ControlAlgWTC
+                                      03AF8H    00C30H
+                  @ECNST   PmvDriverWTC
+                                      04728H    00000H
+         @LECODEL                     04728H    010C2H  CSEG
+                  @LECODEL @cstarte   04728H    00088H
+                  @LECODEL @imul      047B0H    00011H
+                  @LECODEL @lmul      047C1H    0002BH
+                  @LECODEL @cudiv     047ECH    00034H
+                  @LECODEL @curem     04820H    00036H
+                  @LECODEL @isdiv     04856H    00023H
+                  @LECODEL @iudiv     04879H    0002DH
+                  @LECODEL @isrem     048A6H    00022H
+                  @LECODEL @iurem     048C8H    0002FH
+                  @LECODEL @lsdiv     048F7H    0003AH
+                  @LECODEL @ludiv     04931H    0003FH
+                  @LECODEL @lsrem     04970H    00039H
+                  @LECODEL @lurem     049A9H    0003CH
+                  @LECODEL @divuw     049E5H    00034H
+                  @LECODEL m_fmul     04A19H    00131H
+                  @LECODEL m_fdiv     04B4AH    001BEH
+                  @LECODEL @lrev      04D08H    0000FH
+                  @LECODEL @lsub      04D17H    00012H
+                  @LECODEL @iscmp     04D29H    0000CH
+                  @LECODEL @lscmp     04D35H    00014H
+                  @LECODEL @lband     04D49H    00014H
+                  @LECODEL @IFDAO     04D5DH    00007H
+                  @LECODEL @LND0      04D64H    0000AH
+                  @LECODEL @LND0O     04D6EH    00010H
+                  @LECODEL @LN0D      04D7EH    00009H
+                  @LECODEL @LN0DO     04D87H    00011H
+                  @LECODEL @DN4INC    04D98H    00019H
+                  @LECODEL exit       04DB1H    0001CH
+                  @LECODEL memset_n   04DCDH    00019H
+                  @LECODEL m_fcom1    04DE6H    000D0H
+                  @LECODEL m_fcom5    04EB6H    0002AH
+                  @LECODEL m_fcom6    04EE0H    0001FH
+                  @LECODEL m_fadd     04EFFH    00140H
+                  @LECODEL m_fsub     0503FH    00015H
+                  @LECODEL m_finc     05054H    00014H
+                  @LECODEL m_frev     05068H    00004H
+                  @LECODEL m_fcmp     0506CH    00074H
+                  @LECODEL m_ftols    050E0H    00078H
+                  @LECODEL m_ftolu    05158H    0002CH
+                  @LECODEL m_lstof    05184H    00017H
+                  @LECODEL m_lutof    0519BH    0004DH
+                  @LECODEL m_pow      051E8H    00109H
+                  @LECODEL m_fmulx    052F1H    00140H
+                  @LECODEL m_fcom3    05431H    0007FH
+                  @LECODEL m_fcom4    054B0H    00042H
+                  @LECODEL m_fexpx    054F2H    000C6H
+                  @LECODEL m_fdivx    055B8H    00121H
+                  @LECODEL m_fcom2    056D9H    0003FH
+                  @LECODEL m_flogx    05718H    000CBH
+                  @LECODEL m_fsubx    057E3H    00007H
+         @ECODEL                      057EAH    16041H  CSEG
+                  @ECODEL  r_main     057EAH    00267H
+                  @ECODEL  r_systeminit
+                                      05A51H    00027H
+                  @ECODEL  r_cg_cgc   05A78H    00017H
+                  @ECODEL  r_cg_cgc_user
+                                      05A8FH    00005H
+                  @ECODEL  r_cg_port
+                                      05A94H    0002DH
+                  @ECODEL  r_cg_port_user
+                                      05AC1H    00000H
+                  @ECODEL  r_cg_serial
+                                      05AC1H    00281H
+                  @ECODEL  r_cg_serial_user
+                                      05D42H    002D8H
+                  @ECODEL  r_cg_adc   0601AH    00075H
+                  @ECODEL  r_cg_adc_user
+                                      0608FH    0010CH
+                  @ECODEL  r_cg_timer
+                                      0619BH    000E7H
+                  @ECODEL  r_cg_timer_user
+                                      06282H    0016EH
+                  @ECODEL  r_cg_wdt   063F0H    00014H
+                  @ECODEL  r_cg_wdt_user
+                                      06404H    00002H
+                  @ECODEL  CRC16      06406H    00128H
+                  @ECODEL  EepVal1    0652EH    00833H
+                  @ECODEL  ResourceMap
+                                      06D61H    00308H
+                  @ECODEL  Sensors    07069H    008ECH
+                  @ECODEL  SysTimer   07955H    00335H
+                  @ECODEL  DIO        07C8AH    00088H
+                  @ECODEL  SerialDll1
+                                      07D12H    004B9H
+                  @ECODEL  BitIO      081CBH    002D2H
+                  @ECODEL  ErrorManager
+                                      0849DH    00BE4H
+                  @ECODEL  PmvBsp     09081H    000EAH
+                  @ECODEL  ChInvCompDriver
+                                      0916BH    00EADH
+                  @ECODEL  ModbusCommDrv
+                                      0A018H    002FDH
+                  @ECODEL  MDMAKE     0A315H    00097H
+                  @ECODEL  RunStsMk   0A3ACH    00905H
+                  @ECODEL  IndoorProxy
+                                      0ACB1H    00A14H
+                  @ECODEL  IndoorInfo
+                                      0B6C5H    01074H
+                  @ECODEL  IndoorErrorManager
+                                      0C739H    003ACH
+                  @ECODEL  OutdoorProxy
+                                      0CAE5H    00B4BH
+                  @ECODEL  OtherLoadControl
+                                      0D630H    004EFH
+                  @ECODEL  FuzzyProtect
+                                      0DB1FH    00DD5H
+                  @ECODEL  EEV_Control
+                                      0E8F4H    01070H
+                  @ECODEL  SEEV_Control
+                                      0F964H    004F2H
+                  @ECODEL  Heater     0FE56H    002CAH
+                  @ECODEL  WaterFlow
+                                      10120H    00250H
+                  @ECODEL  Pump       10370H    0046DH
+                  @ECODEL  WinterDefrostCheck
+                                      107DDH    003B1H
+                  @ECODEL  RS_Defrost
+                                      10B8EH    00690H
+                  @ECODEL  RS_ErrOrOff
+                                      1121EH    00094H
+                  @ECODEL  RS_Initial
+                                      112B2H    00034H
+                  @ECODEL  RS_Normal
+                                      112E6H    00B6DH
+                  @ECODEL  RS_OilReturn
+                                      11E53H    0049DH
+                  @ECODEL  RS_Startup
+                                      122F0H    00508H
+                  @ECODEL  RS_ThermOff
+                                      127F8H    00210H
+                  @ECODEL  INVCompLmtManager
+                                      12A08H    002D9H
+                  @ECODEL  LineCommDriver
+                                      12CE1H    03438H
+                  @ECODEL  AppConfig
+                                      16119H    0008EH
+                  @ECODEL  Modbus_Rtu
+                                      161A7H    0107FH
+                  @ECODEL  FanControl
+                                      17226H    0092BH
+                  @ECODEL  CoilSwControl
+                                      17B51H    000DDH
+                  @ECODEL  PCComDrv   17C2EH    0003CH
+                  @ECODEL  PCCom      17C6AH    00487H
+                  @ECODEL  CopTest    180F1H    00169H
+                  @ECODEL  TM1650     1825AH    004E9H
+                  @ECODEL  PCBTest    18743H    003E5H
+                  @ECODEL  NumProcess
+                                      18B28H    00539H
+                  @ECODEL  DcPump     19061H    001A6H
+                  @ECODEL  JudgeTerminalType
+                                      19207H    0003AH
+                  @ECODEL  SV_Control
+                                      19241H    002A5H
+                  @ECODEL  WaterSterilized
+                                      194E6H    000D8H
+                  @ECODEL  CompCommBsp
+                                      195BEH    0002BH
+                  @ECODEL  USer_SysLock_Lg
+                                      195E9H    002C4H
+                  @ECODEL  Dew_point_temp
+                                      198ADH    0073EH
+                  @ECODEL  ControlAlgWTC
+                                      19FEBH    00F45H
+                  @ECODEL  PmvDriverWTC
+                                      1AF30H    008FBH
+* gap *                               1B82BH    247D5H
+
+  MEMORY=RAM
+  BASE ADDRESS=FB300H   SIZE=04A50H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+         @EINIT                       FB300H    00C38H  DSEG BASEP
+                  @EINIT   @cstarte   FB300H    00000H
+                  @EINIT   r_main     FB300H    0000AH
+                  @EINIT   r_systeminit
+                                      FB30AH    00000H
+                  @EINIT   r_cg_cgc   FB30AH    00000H
+                  @EINIT   r_cg_cgc_user
+                                      FB30AH    00000H
+                  @EINIT   r_cg_port
+                                      FB30AH    00000H
+                  @EINIT   r_cg_port_user
+                                      FB30AH    00000H
+                  @EINIT   r_cg_serial
+                                      FB30AH    00000H
+                  @EINIT   r_cg_serial_user
+                                      FB30AH    00000H
+                  @EINIT   r_cg_adc   FB30AH    00000H
+                  @EINIT   r_cg_adc_user
+                                      FB30AH    00002H
+                  @EINIT   r_cg_timer
+                                      FB30CH    00000H
+                  @EINIT   r_cg_timer_user
+                                      FB30CH    00004H
+                  @EINIT   r_cg_wdt   FB310H    00000H
+                  @EINIT   r_cg_wdt_user
+                                      FB310H    00000H
+                  @EINIT   CRC16      FB310H    00000H
+                  @EINIT   EepVal1    FB310H    00546H
+                  @EINIT   ResourceMap
+                                      FB856H    00000H
+                  @EINIT   Sensors    FB856H    00062H
+                  @EINIT   SysTimer   FB8B8H    00018H
+                  @EINIT   DIO        FB8D0H    00060H
+                  @EINIT   SerialDll1
+                                      FB930H    00000H
+                  @EINIT   BitIO      FB930H    00000H
+                  @EINIT   ErrorManager
+                                      FB930H    00126H
+                  @EINIT   PmvBsp     FBA56H    00000H
+                  @EINIT   ChInvCompDriver
+                                      FBA56H    000C8H
+                  @EINIT   ModbusCommDrv
+                                      FBB1EH    0000CH
+                  @EINIT   MDMAKE     FBB2AH    00006H
+                  @EINIT   RunStsMk   FBB30H    00098H
+                  @EINIT   IndoorProxy
+                                      FBBC8H    00000H
+                  @EINIT   IndoorInfo
+                                      FBBC8H    00008H
+                  @EINIT   IndoorErrorManager
+                                      FBBD0H    00012H
+                  @EINIT   OutdoorProxy
+                                      FBBE2H    00006H
+                  @EINIT   OtherLoadControl
+                                      FBBE8H    0000AH
+                  @EINIT   FuzzyProtect
+                                      FBBF2H    0003EH
+                  @EINIT   EEV_Control
+                                      FBC30H    00046H
+                  @EINIT   SEEV_Control
+                                      FBC76H    00040H
+                  @EINIT   Heater     FBCB6H    0000CH
+                  @EINIT   WaterFlow
+                                      FBCC2H    00006H
+                  @EINIT   Pump       FBCC8H    00008H
+                  @EINIT   WinterDefrostCheck
+                                      FBCD0H    00010H
+                  @EINIT   RS_Defrost
+                                      FBCE0H    00008H
+                  @EINIT   RS_ErrOrOff
+                                      FBCE8H    00000H
+                  @EINIT   RS_Initial
+                                      FBCE8H    00000H
+                  @EINIT   RS_Normal
+                                      FBCE8H    0001CH
+                  @EINIT   RS_OilReturn
+                                      FBD04H    0000AH
+                  @EINIT   RS_Startup
+                                      FBD0EH    00020H
+                  @EINIT   RS_ThermOff
+                                      FBD2EH    00002H
+                  @EINIT   INVCompLmtManager
+                                      FBD30H    000AEH
+                  @EINIT   LineCommDriver
+                                      FBDDEH    0000CH
+                  @EINIT   AppConfig
+                                      FBDEAH    00002H
+                  @EINIT   Modbus_Rtu
+                                      FBDECH    0002CH
+                  @EINIT   FanControl
+                                      FBE18H    00010H
+                  @EINIT   CoilSwControl
+                                      FBE28H    00008H
+                  @EINIT   PCComDrv   FBE30H    00000H
+                  @EINIT   PCCom      FBE30H    00046H
+                  @EINIT   CopTest    FBE76H    00000H
+                  @EINIT   TM1650     FBE76H    00022H
+                  @EINIT   PCBTest    FBE98H    00004H
+                  @EINIT   NumProcess
+                                      FBE9CH    00002H
+                  @EINIT   DcPump     FBE9EH    00002H
+                  @EINIT   JudgeTerminalType
+                                      FBEA0H    00000H
+                  @EINIT   SV_Control
+                                      FBEA0H    00008H
+                  @EINIT   WaterSterilized
+                                      FBEA8H    00000H
+                  @EINIT   CompCommBsp
+                                      FBEA8H    00000H
+                  @EINIT   USer_SysLock_Lg
+                                      FBEA8H    00000H
+                  @EINIT   Dew_point_temp
+                                      FBEA8H    00000H
+                  @EINIT   ControlAlgWTC
+                                      FBEA8H    00000H
+                  @EINIT   PmvDriverWTC
+                                      FBEA8H    00090H
+                  @EINIT   @rome      FBF38H    00000H
+         @EDATA                       FBF38H    016E2H  DSEG BASEP
+                  @EDATA   @cstarte   FBF38H    00000H
+                  @EDATA   r_main     FBF38H    00004H
+                  @EDATA   r_systeminit
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_cgc   FBF3CH    00000H
+                  @EDATA   r_cg_cgc_user
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_port
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_port_user
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_serial
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_serial_user
+                                      FBF3CH    00000H
+                  @EDATA   r_cg_adc   FBF3CH    00000H
+                  @EDATA   r_cg_adc_user
+                                      FBF3CH    00042H
+                  @EDATA   r_cg_timer
+                                      FBF7EH    00000H
+                  @EDATA   r_cg_timer_user
+                                      FBF7EH    00002H
+                  @EDATA   r_cg_wdt   FBF80H    00000H
+                  @EDATA   r_cg_wdt_user
+                                      FBF80H    00000H
+                  @EDATA   CRC16      FBF80H    00000H
+                  @EDATA   EepVal1    FBF80H    001AAH
+                  @EDATA   ResourceMap
+                                      FC12AH    0001EH
+                  @EDATA   Sensors    FC148H    00092H
+                  @EDATA   SysTimer   FC1DAH    00134H
+                  @EDATA   DIO        FC30EH    00000H
+                  @EDATA   SerialDll1
+                                      FC30EH    00000H
+                  @EDATA   BitIO      FC30EH    00004H
+                  @EDATA   ErrorManager
+                                      FC312H    00000H
+                  @EDATA   PmvBsp     FC312H    00000H
+                  @EDATA   ChInvCompDriver
+                                      FC312H    0005AH
+                  @EDATA   ModbusCommDrv
+                                      FC36CH    00368H
+                  @EDATA   MDMAKE     FC6D4H    00000H
+                  @EDATA   RunStsMk   FC6D4H    00042H
+                  @EDATA   IndoorProxy
+                                      FC716H    00040H
+                  @EDATA   IndoorInfo
+                                      FC756H    00004H
+                  @EDATA   IndoorErrorManager
+                                      FC75AH    0000CH
+                  @EDATA   OutdoorProxy
+                                      FC766H    00018H
+                  @EDATA   OtherLoadControl
+                                      FC77EH    0001EH
+                  @EDATA   FuzzyProtect
+                                      FC79CH    00162H
+                  @EDATA   EEV_Control
+                                      FC8FEH    00090H
+                  @EDATA   SEEV_Control
+                                      FC98EH    0003CH
+                  @EDATA   Heater     FC9CAH    00000H
+                  @EDATA   WaterFlow
+                                      FC9CAH    0000EH
+                  @EDATA   Pump       FC9D8H    00000H
+                  @EDATA   WinterDefrostCheck
+                                      FC9D8H    00006H
+                  @EDATA   RS_Defrost
+                                      FC9DEH    00002H
+                  @EDATA   RS_ErrOrOff
+                                      FC9E0H    00000H
+                  @EDATA   RS_Initial
+                                      FC9E0H    00000H
+                  @EDATA   RS_Normal
+                                      FC9E0H    00008H
+                  @EDATA   RS_OilReturn
+                                      FC9E8H    00000H
+                  @EDATA   RS_Startup
+                                      FC9E8H    00004H
+                  @EDATA   RS_ThermOff
+                                      FC9ECH    00000H
+                  @EDATA   INVCompLmtManager
+                                      FC9ECH    00070H
+                  @EDATA   LineCommDriver
+                                      FCA5CH    004C4H
+                  @EDATA   AppConfig
+                                      FCF20H    00000H
+                  @EDATA   Modbus_Rtu
+                                      FCF20H    0065CH
+                  @EDATA   FanControl
+                                      FD57CH    00006H
+                  @EDATA   CoilSwControl
+                                      FD582H    00002H
+                  @EDATA   PCComDrv   FD584H    00000H
+                  @EDATA   PCCom      FD584H    00064H
+                  @EDATA   CopTest    FD5E8H    00002H
+                  @EDATA   TM1650     FD5EAH    00000H
+                  @EDATA   PCBTest    FD5EAH    00010H
+                  @EDATA   NumProcess
+                                      FD5FAH    00002H
+                  @EDATA   DcPump     FD5FCH    00004H
+                  @EDATA   JudgeTerminalType
+                                      FD600H    00002H
+                  @EDATA   SV_Control
+                                      FD602H    00000H
+                  @EDATA   WaterSterilized
+                                      FD602H    00008H
+                  @EDATA   CompCommBsp
+                                      FD60AH    00000H
+                  @EDATA   USer_SysLock_Lg
+                                      FD60AH    00010H
+                  @EDATA   Dew_point_temp
+                                      FD61AH    00000H
+                  @EDATA   ControlAlgWTC
+                                      FD61AH    00000H
+                  @EDATA   PmvDriverWTC
+                                      FD61AH    00000H
+                  @EDATA   @rome      FD61AH    00000H
+         @EINIS                       FD61AH    00000H  DSEG UNITP
+                  @EINIS   @cstarte   FD61AH    00000H
+                  @EINIS   r_main     FD61AH    00000H
+                  @EINIS   r_systeminit
+                                      FD61AH    00000H
+                  @EINIS   r_cg_cgc   FD61AH    00000H
+                  @EINIS   r_cg_cgc_user
+                                      FD61AH    00000H
+                  @EINIS   r_cg_port
+                                      FD61AH    00000H
+                  @EINIS   r_cg_port_user
+                                      FD61AH    00000H
+                  @EINIS   r_cg_serial
+                                      FD61AH    00000H
+                  @EINIS   r_cg_serial_user
+                                      FD61AH    00000H
+                  @EINIS   r_cg_adc   FD61AH    00000H
+                  @EINIS   r_cg_adc_user
+                                      FD61AH    00000H
+                  @EINIS   r_cg_timer
+                                      FD61AH    00000H
+                  @EINIS   r_cg_timer_user
+                                      FD61AH    00000H
+                  @EINIS   r_cg_wdt   FD61AH    00000H
+                  @EINIS   r_cg_wdt_user
+                                      FD61AH    00000H
+                  @EINIS   CRC16      FD61AH    00000H
+                  @EINIS   EepVal1    FD61AH    00000H
+                  @EINIS   ResourceMap
+                                      FD61AH    00000H
+                  @EINIS   Sensors    FD61AH    00000H
+                  @EINIS   SysTimer   FD61AH    00000H
+                  @EINIS   DIO        FD61AH    00000H
+                  @EINIS   SerialDll1
+                                      FD61AH    00000H
+                  @EINIS   BitIO      FD61AH    00000H
+                  @EINIS   ErrorManager
+                                      FD61AH    00000H
+                  @EINIS   PmvBsp     FD61AH    00000H
+                  @EINIS   ChInvCompDriver
+                                      FD61AH    00000H
+                  @EINIS   ModbusCommDrv
+                                      FD61AH    00000H
+                  @EINIS   MDMAKE     FD61AH    00000H
+                  @EINIS   RunStsMk   FD61AH    00000H
+                  @EINIS   IndoorProxy
+                                      FD61AH    00000H
+                  @EINIS   IndoorInfo
+                                      FD61AH    00000H
+                  @EINIS   IndoorErrorManager
+                                      FD61AH    00000H
+                  @EINIS   OutdoorProxy
+                                      FD61AH    00000H
+                  @EINIS   OtherLoadControl
+                                      FD61AH    00000H
+                  @EINIS   FuzzyProtect
+                                      FD61AH    00000H
+                  @EINIS   EEV_Control
+                                      FD61AH    00000H
+                  @EINIS   SEEV_Control
+                                      FD61AH    00000H
+                  @EINIS   Heater     FD61AH    00000H
+                  @EINIS   WaterFlow
+                                      FD61AH    00000H
+                  @EINIS   Pump       FD61AH    00000H
+                  @EINIS   WinterDefrostCheck
+                                      FD61AH    00000H
+                  @EINIS   RS_Defrost
+                                      FD61AH    00000H
+                  @EINIS   RS_ErrOrOff
+                                      FD61AH    00000H
+                  @EINIS   RS_Initial
+                                      FD61AH    00000H
+                  @EINIS   RS_Normal
+                                      FD61AH    00000H
+                  @EINIS   RS_OilReturn
+                                      FD61AH    00000H
+                  @EINIS   RS_Startup
+                                      FD61AH    00000H
+                  @EINIS   RS_ThermOff
+                                      FD61AH    00000H
+                  @EINIS   INVCompLmtManager
+                                      FD61AH    00000H
+                  @EINIS   LineCommDriver
+                                      FD61AH    00000H
+                  @EINIS   AppConfig
+                                      FD61AH    00000H
+                  @EINIS   Modbus_Rtu
+                                      FD61AH    00000H
+                  @EINIS   FanControl
+                                      FD61AH    00000H
+                  @EINIS   CoilSwControl
+                                      FD61AH    00000H
+                  @EINIS   PCComDrv   FD61AH    00000H
+                  @EINIS   PCCom      FD61AH    00000H
+                  @EINIS   CopTest    FD61AH    00000H
+                  @EINIS   TM1650     FD61AH    00000H
+                  @EINIS   PCBTest    FD61AH    00000H
+                  @EINIS   NumProcess
+                                      FD61AH    00000H
+                  @EINIS   DcPump     FD61AH    00000H
+                  @EINIS   JudgeTerminalType
+                                      FD61AH    00000H
+                  @EINIS   SV_Control
+                                      FD61AH    00000H
+                  @EINIS   WaterSterilized
+                                      FD61AH    00000H
+                  @EINIS   CompCommBsp
+                                      FD61AH    00000H
+                  @EINIS   USer_SysLock_Lg
+                                      FD61AH    00000H
+                  @EINIS   Dew_point_temp
+                                      FD61AH    00000H
+                  @EINIS   ControlAlgWTC
+                                      FD61AH    00000H
+                  @EINIS   PmvDriverWTC
+                                      FD61AH    00000H
+                  @EINIS   @rome      FD61AH    00000H
+         @EDATS                       FD61AH    00000H  DSEG UNITP
+                  @EDATS   @cstarte   FD61AH    00000H
+                  @EDATS   r_main     FD61AH    00000H
+                  @EDATS   r_systeminit
+                                      FD61AH    00000H
+                  @EDATS   r_cg_cgc   FD61AH    00000H
+                  @EDATS   r_cg_cgc_user
+                                      FD61AH    00000H
+                  @EDATS   r_cg_port
+                                      FD61AH    00000H
+                  @EDATS   r_cg_port_user
+                                      FD61AH    00000H
+                  @EDATS   r_cg_serial
+                                      FD61AH    00000H
+                  @EDATS   r_cg_serial_user
+                                      FD61AH    00000H
+                  @EDATS   r_cg_adc   FD61AH    00000H
+                  @EDATS   r_cg_adc_user
+                                      FD61AH    00000H
+                  @EDATS   r_cg_timer
+                                      FD61AH    00000H
+                  @EDATS   r_cg_timer_user
+                                      FD61AH    00000H
+                  @EDATS   r_cg_wdt   FD61AH    00000H
+                  @EDATS   r_cg_wdt_user
+                                      FD61AH    00000H
+                  @EDATS   CRC16      FD61AH    00000H
+                  @EDATS   EepVal1    FD61AH    00000H
+                  @EDATS   ResourceMap
+                                      FD61AH    00000H
+                  @EDATS   Sensors    FD61AH    00000H
+                  @EDATS   SysTimer   FD61AH    00000H
+                  @EDATS   DIO        FD61AH    00000H
+                  @EDATS   SerialDll1
+                                      FD61AH    00000H
+                  @EDATS   BitIO      FD61AH    00000H
+                  @EDATS   ErrorManager
+                                      FD61AH    00000H
+                  @EDATS   PmvBsp     FD61AH    00000H
+                  @EDATS   ChInvCompDriver
+                                      FD61AH    00000H
+                  @EDATS   ModbusCommDrv
+                                      FD61AH    00000H
+                  @EDATS   MDMAKE     FD61AH    00000H
+                  @EDATS   RunStsMk   FD61AH    00000H
+                  @EDATS   IndoorProxy
+                                      FD61AH    00000H
+                  @EDATS   IndoorInfo
+                                      FD61AH    00000H
+                  @EDATS   IndoorErrorManager
+                                      FD61AH    00000H
+                  @EDATS   OutdoorProxy
+                                      FD61AH    00000H
+                  @EDATS   OtherLoadControl
+                                      FD61AH    00000H
+                  @EDATS   FuzzyProtect
+                                      FD61AH    00000H
+                  @EDATS   EEV_Control
+                                      FD61AH    00000H
+                  @EDATS   SEEV_Control
+                                      FD61AH    00000H
+                  @EDATS   Heater     FD61AH    00000H
+                  @EDATS   WaterFlow
+                                      FD61AH    00000H
+                  @EDATS   Pump       FD61AH    00000H
+                  @EDATS   WinterDefrostCheck
+                                      FD61AH    00000H
+                  @EDATS   RS_Defrost
+                                      FD61AH    00000H
+                  @EDATS   RS_ErrOrOff
+                                      FD61AH    00000H
+                  @EDATS   RS_Initial
+                                      FD61AH    00000H
+                  @EDATS   RS_Normal
+                                      FD61AH    00000H
+                  @EDATS   RS_OilReturn
+                                      FD61AH    00000H
+                  @EDATS   RS_Startup
+                                      FD61AH    00000H
+                  @EDATS   RS_ThermOff
+                                      FD61AH    00000H
+                  @EDATS   INVCompLmtManager
+                                      FD61AH    00000H
+                  @EDATS   LineCommDriver
+                                      FD61AH    00000H
+                  @EDATS   AppConfig
+                                      FD61AH    00000H
+                  @EDATS   Modbus_Rtu
+                                      FD61AH    00000H
+                  @EDATS   FanControl
+                                      FD61AH    00000H
+                  @EDATS   CoilSwControl
+                                      FD61AH    00000H
+                  @EDATS   PCComDrv   FD61AH    00000H
+                  @EDATS   PCCom      FD61AH    00000H
+                  @EDATS   CopTest    FD61AH    00000H
+                  @EDATS   TM1650     FD61AH    00000H
+                  @EDATS   PCBTest    FD61AH    00000H
+                  @EDATS   NumProcess
+                                      FD61AH    00000H
+                  @EDATS   DcPump     FD61AH    00000H
+                  @EDATS   JudgeTerminalType
+                                      FD61AH    00000H
+                  @EDATS   SV_Control
+                                      FD61AH    00000H
+                  @EDATS   WaterSterilized
+                                      FD61AH    00000H
+                  @EDATS   CompCommBsp
+                                      FD61AH    00000H
+                  @EDATS   USer_SysLock_Lg
+                                      FD61AH    00000H
+                  @EDATS   Dew_point_temp
+                                      FD61AH    00000H
+                  @EDATS   ControlAlgWTC
+                                      FD61AH    00000H
+                  @EDATS   PmvDriverWTC
+                                      FD61AH    00000H
+                  @EDATS   @rome      FD61AH    00000H
+         @EINITL                      FD61AH    00000H  DSEG UNIT64KP
+                  @EINITL  @cstarte   FD61AH    00000H
+                  @EINITL  r_main     FD61AH    00000H
+                  @EINITL  r_systeminit
+                                      FD61AH    00000H
+                  @EINITL  r_cg_cgc   FD61AH    00000H
+                  @EINITL  r_cg_cgc_user
+                                      FD61AH    00000H
+                  @EINITL  r_cg_port
+                                      FD61AH    00000H
+                  @EINITL  r_cg_port_user
+                                      FD61AH    00000H
+                  @EINITL  r_cg_serial
+                                      FD61AH    00000H
+                  @EINITL  r_cg_serial_user
+                                      FD61AH    00000H
+                  @EINITL  r_cg_adc   FD61AH    00000H
+                  @EINITL  r_cg_adc_user
+                                      FD61AH    00000H
+                  @EINITL  r_cg_timer
+                                      FD61AH    00000H
+                  @EINITL  r_cg_timer_user
+                                      FD61AH    00000H
+                  @EINITL  r_cg_wdt   FD61AH    00000H
+                  @EINITL  r_cg_wdt_user
+                                      FD61AH    00000H
+                  @EINITL  CRC16      FD61AH    00000H
+                  @EINITL  EepVal1    FD61AH    00000H
+                  @EINITL  ResourceMap
+                                      FD61AH    00000H
+                  @EINITL  Sensors    FD61AH    00000H
+                  @EINITL  SysTimer   FD61AH    00000H
+                  @EINITL  DIO        FD61AH    00000H
+                  @EINITL  SerialDll1
+                                      FD61AH    00000H
+                  @EINITL  BitIO      FD61AH    00000H
+                  @EINITL  ErrorManager
+                                      FD61AH    00000H
+                  @EINITL  PmvBsp     FD61AH    00000H
+                  @EINITL  ChInvCompDriver
+                                      FD61AH    00000H
+                  @EINITL  ModbusCommDrv
+                                      FD61AH    00000H
+                  @EINITL  MDMAKE     FD61AH    00000H
+                  @EINITL  RunStsMk   FD61AH    00000H
+                  @EINITL  IndoorProxy
+                                      FD61AH    00000H
+                  @EINITL  IndoorInfo
+                                      FD61AH    00000H
+                  @EINITL  IndoorErrorManager
+                                      FD61AH    00000H
+                  @EINITL  OutdoorProxy
+                                      FD61AH    00000H
+                  @EINITL  OtherLoadControl
+                                      FD61AH    00000H
+                  @EINITL  FuzzyProtect
+                                      FD61AH    00000H
+                  @EINITL  EEV_Control
+                                      FD61AH    00000H
+                  @EINITL  SEEV_Control
+                                      FD61AH    00000H
+                  @EINITL  Heater     FD61AH    00000H
+                  @EINITL  WaterFlow
+                                      FD61AH    00000H
+                  @EINITL  Pump       FD61AH    00000H
+                  @EINITL  WinterDefrostCheck
+                                      FD61AH    00000H
+                  @EINITL  RS_Defrost
+                                      FD61AH    00000H
+                  @EINITL  RS_ErrOrOff
+                                      FD61AH    00000H
+                  @EINITL  RS_Initial
+                                      FD61AH    00000H
+                  @EINITL  RS_Normal
+                                      FD61AH    00000H
+                  @EINITL  RS_OilReturn
+                                      FD61AH    00000H
+                  @EINITL  RS_Startup
+                                      FD61AH    00000H
+                  @EINITL  RS_ThermOff
+                                      FD61AH    00000H
+                  @EINITL  INVCompLmtManager
+                                      FD61AH    00000H
+                  @EINITL  LineCommDriver
+                                      FD61AH    00000H
+                  @EINITL  AppConfig
+                                      FD61AH    00000H
+                  @EINITL  Modbus_Rtu
+                                      FD61AH    00000H
+                  @EINITL  FanControl
+                                      FD61AH    00000H
+                  @EINITL  CoilSwControl
+                                      FD61AH    00000H
+                  @EINITL  PCComDrv   FD61AH    00000H
+                  @EINITL  PCCom      FD61AH    00000H
+                  @EINITL  CopTest    FD61AH    00000H
+                  @EINITL  TM1650     FD61AH    00000H
+                  @EINITL  PCBTest    FD61AH    00000H
+                  @EINITL  NumProcess
+                                      FD61AH    00000H
+                  @EINITL  DcPump     FD61AH    00000H
+                  @EINITL  JudgeTerminalType
+                                      FD61AH    00000H
+                  @EINITL  SV_Control
+                                      FD61AH    00000H
+                  @EINITL  WaterSterilized
+                                      FD61AH    00000H
+                  @EINITL  CompCommBsp
+                                      FD61AH    00000H
+                  @EINITL  USer_SysLock_Lg
+                                      FD61AH    00000H
+                  @EINITL  Dew_point_temp
+                                      FD61AH    00000H
+                  @EINITL  ControlAlgWTC
+                                      FD61AH    00000H
+                  @EINITL  PmvDriverWTC
+                                      FD61AH    00000H
+                  @EINITL  @rome      FD61AH    00000H
+         @EDATAL                      FD61AH    00000H  DSEG UNIT64KP
+                  @EDATAL  @cstarte   FD61AH    00000H
+                  @EDATAL  r_main     FD61AH    00000H
+                  @EDATAL  r_systeminit
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_cgc   FD61AH    00000H
+                  @EDATAL  r_cg_cgc_user
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_port
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_port_user
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_serial
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_serial_user
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_adc   FD61AH    00000H
+                  @EDATAL  r_cg_adc_user
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_timer
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_timer_user
+                                      FD61AH    00000H
+                  @EDATAL  r_cg_wdt   FD61AH    00000H
+                  @EDATAL  r_cg_wdt_user
+                                      FD61AH    00000H
+                  @EDATAL  CRC16      FD61AH    00000H
+                  @EDATAL  EepVal1    FD61AH    00000H
+                  @EDATAL  ResourceMap
+                                      FD61AH    00000H
+                  @EDATAL  Sensors    FD61AH    00000H
+                  @EDATAL  SysTimer   FD61AH    00000H
+                  @EDATAL  DIO        FD61AH    00000H
+                  @EDATAL  SerialDll1
+                                      FD61AH    00000H
+                  @EDATAL  BitIO      FD61AH    00000H
+                  @EDATAL  ErrorManager
+                                      FD61AH    00000H
+                  @EDATAL  PmvBsp     FD61AH    00000H
+                  @EDATAL  ChInvCompDriver
+                                      FD61AH    00000H
+                  @EDATAL  ModbusCommDrv
+                                      FD61AH    00000H
+                  @EDATAL  MDMAKE     FD61AH    00000H
+                  @EDATAL  RunStsMk   FD61AH    00000H
+                  @EDATAL  IndoorProxy
+                                      FD61AH    00000H
+                  @EDATAL  IndoorInfo
+                                      FD61AH    00000H
+                  @EDATAL  IndoorErrorManager
+                                      FD61AH    00000H
+                  @EDATAL  OutdoorProxy
+                                      FD61AH    00000H
+                  @EDATAL  OtherLoadControl
+                                      FD61AH    00000H
+                  @EDATAL  FuzzyProtect
+                                      FD61AH    00000H
+                  @EDATAL  EEV_Control
+                                      FD61AH    00000H
+                  @EDATAL  SEEV_Control
+                                      FD61AH    00000H
+                  @EDATAL  Heater     FD61AH    00000H
+                  @EDATAL  WaterFlow
+                                      FD61AH    00000H
+                  @EDATAL  Pump       FD61AH    00000H
+                  @EDATAL  WinterDefrostCheck
+                                      FD61AH    00000H
+                  @EDATAL  RS_Defrost
+                                      FD61AH    00000H
+                  @EDATAL  RS_ErrOrOff
+                                      FD61AH    00000H
+                  @EDATAL  RS_Initial
+                                      FD61AH    00000H
+                  @EDATAL  RS_Normal
+                                      FD61AH    00000H
+                  @EDATAL  RS_OilReturn
+                                      FD61AH    00000H
+                  @EDATAL  RS_Startup
+                                      FD61AH    00000H
+                  @EDATAL  RS_ThermOff
+                                      FD61AH    00000H
+                  @EDATAL  INVCompLmtManager
+                                      FD61AH    00000H
+                  @EDATAL  LineCommDriver
+                                      FD61AH    00000H
+                  @EDATAL  AppConfig
+                                      FD61AH    00000H
+                  @EDATAL  Modbus_Rtu
+                                      FD61AH    00000H
+                  @EDATAL  FanControl
+                                      FD61AH    00000H
+                  @EDATAL  CoilSwControl
+                                      FD61AH    00000H
+                  @EDATAL  PCComDrv   FD61AH    00000H
+                  @EDATAL  PCCom      FD61AH    00000H
+                  @EDATAL  CopTest    FD61AH    00000H
+                  @EDATAL  TM1650     FD61AH    00000H
+                  @EDATAL  PCBTest    FD61AH    00000H
+                  @EDATAL  NumProcess
+                                      FD61AH    00000H
+                  @EDATAL  DcPump     FD61AH    00000H
+                  @EDATAL  JudgeTerminalType
+                                      FD61AH    00000H
+                  @EDATAL  SV_Control
+                                      FD61AH    00000H
+                  @EDATAL  WaterSterilized
+                                      FD61AH    00000H
+                  @EDATAL  CompCommBsp
+                                      FD61AH    00000H
+                  @EDATAL  USer_SysLock_Lg
+                                      FD61AH    00000H
+                  @EDATAL  Dew_point_temp
+                                      FD61AH    00000H
+                  @EDATAL  ControlAlgWTC
+                                      FD61AH    00000H
+                  @EDATAL  PmvDriverWTC
+                                      FD61AH    00000H
+                  @EDATAL  @rome      FD61AH    00000H
+         @EBITS                       FD61AH    00000H  BSEG
+                  @EBITS   @cstarte   FD61AH.0  00000H.0
+                  @EBITS   r_main     FD61AH.0  00000H.0
+                  @EBITS   r_systeminit
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_cgc   FD61AH.0  00000H.0
+                  @EBITS   r_cg_cgc_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_port
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_port_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_serial
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_serial_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_adc   FD61AH.0  00000H.0
+                  @EBITS   r_cg_adc_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_timer
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_timer_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   r_cg_wdt   FD61AH.0  00000H.0
+                  @EBITS   r_cg_wdt_user
+                                      FD61AH.0  00000H.0
+                  @EBITS   CRC16      FD61AH.0  00000H.0
+                  @EBITS   EepVal1    FD61AH.0  00000H.0
+                  @EBITS   ResourceMap
+                                      FD61AH.0  00000H.0
+                  @EBITS   Sensors    FD61AH.0  00000H.0
+                  @EBITS   SysTimer   FD61AH.0  00000H.0
+                  @EBITS   DIO        FD61AH.0  00000H.0
+                  @EBITS   SerialDll1
+                                      FD61AH.0  00000H.0
+                  @EBITS   BitIO      FD61AH.0  00000H.0
+                  @EBITS   ErrorManager
+                                      FD61AH.0  00000H.0
+                  @EBITS   PmvBsp     FD61AH.0  00000H.0
+                  @EBITS   ChInvCompDriver
+                                      FD61AH.0  00000H.0
+                  @EBITS   ModbusCommDrv
+                                      FD61AH.0  00000H.0
+                  @EBITS   MDMAKE     FD61AH.0  00000H.0
+                  @EBITS   RunStsMk   FD61AH.0  00000H.0
+                  @EBITS   IndoorProxy
+                                      FD61AH.0  00000H.0
+                  @EBITS   IndoorInfo
+                                      FD61AH.0  00000H.0
+                  @EBITS   IndoorErrorManager
+                                      FD61AH.0  00000H.0
+                  @EBITS   OutdoorProxy
+                                      FD61AH.0  00000H.0
+                  @EBITS   OtherLoadControl
+                                      FD61AH.0  00000H.0
+                  @EBITS   FuzzyProtect
+                                      FD61AH.0  00000H.0
+                  @EBITS   EEV_Control
+                                      FD61AH.0  00000H.0
+                  @EBITS   SEEV_Control
+                                      FD61AH.0  00000H.0
+                  @EBITS   Heater     FD61AH.0  00000H.0
+                  @EBITS   WaterFlow
+                                      FD61AH.0  00000H.0
+                  @EBITS   Pump       FD61AH.0  00000H.0
+                  @EBITS   WinterDefrostCheck
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_Defrost
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_ErrOrOff
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_Initial
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_Normal
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_OilReturn
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_Startup
+                                      FD61AH.0  00000H.0
+                  @EBITS   RS_ThermOff
+                                      FD61AH.0  00000H.0
+                  @EBITS   INVCompLmtManager
+                                      FD61AH.0  00000H.0
+                  @EBITS   LineCommDriver
+                                      FD61AH.0  00000H.0
+                  @EBITS   AppConfig
+                                      FD61AH.0  00000H.0
+                  @EBITS   Modbus_Rtu
+                                      FD61AH.0  00000H.0
+                  @EBITS   FanControl
+                                      FD61AH.0  00000H.0
+                  @EBITS   CoilSwControl
+                                      FD61AH.0  00000H.0
+                  @EBITS   PCComDrv   FD61AH.0  00000H.0
+                  @EBITS   PCCom      FD61AH.0  00000H.0
+                  @EBITS   CopTest    FD61AH.0  00000H.0
+                  @EBITS   TM1650     FD61AH.0  00000H.0
+                  @EBITS   PCBTest    FD61AH.0  00000H.0
+                  @EBITS   NumProcess
+                                      FD61AH.0  00000H.0
+                  @EBITS   DcPump     FD61AH.0  00000H.0
+                  @EBITS   JudgeTerminalType
+                                      FD61AH.0  00000H.0
+                  @EBITS   SV_Control
+                                      FD61AH.0  00000H.0
+                  @EBITS   WaterSterilized
+                                      FD61AH.0  00000H.0
+                  @EBITS   CompCommBsp
+                                      FD61AH.0  00000H.0
+                  @EBITS   USer_SysLock_Lg
+                                      FD61AH.0  00000H.0
+                  @EBITS   Dew_point_temp
+                                      FD61AH.0  00000H.0
+                  @EBITS   ControlAlgWTC
+                                      FD61AH.0  00000H.0
+                  @EBITS   PmvDriverWTC
+                                      FD61AH.0  00000H.0
+* gap *                               FD61AH    01CE6H
+         @@DATA                       FF300H    000CAH  DSEG AT
+                  @@DATA   boot.lmf
+                                      FF300H    000CAH
+         @@INIT                       FF3CAH    00000H  DSEG AT
+                  @@INIT   boot.lmf
+                                      FF3CAH    00000H
+         @@INIS                       FF3CAH    00000H  DSEG AT
+                  @@INIS   boot.lmf
+                                      FF3CAH    00000H
+         @@DATS                       FF3CAH    00000H  DSEG AT
+                  @@DATS   boot.lmf
+                                      FF3CAH    00000H
+         @@INITL                      FF3CAH    00000H  DSEG AT
+                  @@INITL  boot.lmf
+                                      FF3CAH    00000H
+         @@DATAL                      FF3CAH    00004H  DSEG AT
+                  @@DATAL  boot.lmf
+                                      FF3CAH    00004H
+         @@BITS                       FF3CEH    00000H  BSEG AT
+                  @@BITS   boot.lmf
+                                      FF3CEH.0  00000H.0
+* gap *                               FF3CEH    00982H
+
+  MEMORY=RAM_SADDR
+  BASE ADDRESS=FFE20H   SIZE=000E0H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+* gap *                               FFE20H    000B4H
+         @@SEGREG                     FFED4H    00004H  DSEG AT
+                  @@SEGREG @SEGREG    FFED4H    00004H
+         @@RTARG0                     FFED8H    00008H  DSEG AT
+                  @@RTARG0 boot.lmf
+                                      FFED8H    00008H
+* gap *                               FFEE0H    00020H
+
+
+ Target chip : R5F100LJ
+ Device file : V1.14
+

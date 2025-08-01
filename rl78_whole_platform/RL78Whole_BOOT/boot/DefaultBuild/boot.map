@@ -1,0 +1,580 @@
+
+
+
+78K0R Linker V1.80                            Date: 9 Jun 2025 Page:   1
+
+Command:   -yD:\software\Renesas Electronics\CS+\CACX\Device\RL78\Device
+           file -_msgoff -dboot_fsl_fdl_64K.dr -oDefaultBuild\boot.lmf -
+           go84h,1E00h,512 -gb7F1FE8H -mi0 -zb2000h -s -pDefaultBuild\bo
+           ot.map D:\software\Renesas Electronics\CS+\CACX\CA78K0R\V1.72
+           \lib78k0r\s0rllb.rel DefaultBuild\boot_cgc.rel DefaultBuild\b
+           oot_cgc_user.rel DefaultBuild\boot_main.rel DefaultBuild\boot
+           _systeminit.rel DefaultBuild\boot_wdt.rel DefaultBuild\boot_w
+           dt_user.rel DefaultBuild\boot_fsl_api.rel DefaultBuild\boot_p
+           fdl.rel -bfsl_lib\fsl.lib -bfdl_lib\pfdl.lib -bcl0ram.lib -bc
+           l0rm.lib -bcl0rmf.lib -iD:\software\Renesas Electronics\CS+\C
+           ACX\CA78K0R\V1.72\lib78k0r
+Para-file:
+Out-file:  DefaultBuild\boot.lmf
+Map-file:  DefaultBuild\boot.map
+Direc-file:boot_fsl_fdl_64K.dr
+Directive: ;============================================================
+           ==================
+           ;                                                            
+                             
+           ; Module      = boot_fsl_fdl_64K.dr                          
+                               
+           ; Version     = V1.01(Target FSL Version for CA78K0R is V3.00
+           )                 
+           ; Target CPU  = RL78/G13 ( R5F100LEA / QB-R5F100LE-TB )      
+                             
+           ; Environment = CS+ for CA[CA78K0R],CX (V3.00)               
+                             
+           ;                                                            
+                             
+           ; Date        = 2021-08-04                                   
+                           
+           ;                                                            
+                             
+           ;============================================================
+           ==================
+           ;                                COPYRIGHT                   
+                             
+           ;============================================================
+           ==================
+           ; DISCLAIMER                                                 
+                             
+           ; This software is supplied by Renesas Electronics Corporatio
+           n and is only     
+           ; intended for use with Renesas products. No other uses are a
+           uthorized. This   
+           ; software is owned by Renesas Electronics Corporation and is
+            protected under  
+           ; all applicable laws, including copyright laws.             
+                             
+           ; THIS SOFTWARE IS PROVIDED "AS IS" AND RENESAS MAKES NO WARR
+           ANTIES REGARDING  
+           ; THIS SOFTWARE, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLU
+           DING BUT NOT      
+           ; LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PAR
+           TICULAR PURPOSE   
+           ; AND NON-INFRINGEMENT. ALL SUCH WARRANTIES ARE EXPRESSLY DIS
+           CLAIMED.          
+           ; TO THE MAXIMUM EXTENT PERMITTED NOT PROHIBITED BY LAW, NEIT
+           HER RENESAS       
+           ; ELECTRONICS CORPORATION NOR ANY OF ITS AFFILIATED COMPANIES
+            SHALL BE LIABLE  
+           ; FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENT
+           IAL DAMAGES FOR   
+           ; ANY REASON RELATED TO THIS SOFTWARE, EVEN IF RENESAS OR ITS
+            AFFILIATES HAVE  
+           ; BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.           
+                             
+           ; Renesas reserves the right, without notice, to make changes
+            to this software 
+           ; and to discontinue the availability of this software. By us
+           ing this software,
+           ; you agree to the additional terms and conditions found by a
+           ccessing the      
+           ; following link:                                            
+                             
+           ; http://www.renesas.com/disclaimer                          
+                             
+           ;                                                            
+                             
+           ; Copyright (C) 2010-2016 Renesas Electronics Corporation. Al
+           l rights reserved.
+           ;============================================================
+           ==================
+           ;***********************************************************
+           ; Redefined ROM area
+           ;***********************************************************
+           ; ----------------------------------------------------------
+           ; Redefined Boot code segment ROM
+           ; ----------------------------------------------------------
+           MEMORY ROM       : ( 000000H, 002000H )
+           
+           ; ----------------------------------------------------------
+           ; Redefined default data segment RAM, Set aside the Self-RAM
+           ; ----------------------------------------------------------
+           MEMORY RAM       : ( 0FF300H, 000B20H )
+           
+           ; ----------------------------------------------------------
+           ; Define new memory entry for saddr area
+           ; ----------------------------------------------------------
+           MEMORY RAM_SADDR : ( 0FFE20H, 0000E0H )
+           
+           
+           
+
+
+*** Link information ***
+
+    98 output segment(s)
+  D30H byte(s) real data
+  2362 symbol(s) defined
+
+
+*** Memory map ***
+
+
+  SPACE=REGULAR
+
+  MEMORY=ROM
+  BASE ADDRESS=00000H   SIZE=02000H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+         @@VECT00                     00000H    00002H  CSEG AT
+                  @@VECT00 @cstart    00000H    00002H
+         @@CNST                       00002H    00000H  CSEG UNITP
+                  @@CNST   @cstart    00002H    00000H
+                  @@CNST   boot_cgc   00002H    00000H
+                  @@CNST   boot_cgc_user
+                                      00002H    00000H
+                  @@CNST   boot_main
+                                      00002H    00000H
+                  @@CNST   boot_systeminit
+                                      00002H    00000H
+                  @@CNST   boot_wdt   00002H    00000H
+                  @@CNST   boot_wdt_user
+                                      00002H    00000H
+                  @@CNST   boot_fsl_api
+                                      00002H    00000H
+                  @@CNST   boot_pfdl
+                                      00002H    00000H
+         @@CALT                       00002H    00000H  CSEG
+                  @@CALT   @cstart    00002H    00000H
+                  @@CALT   boot_cgc   00002H    00000H
+                  @@CALT   boot_cgc_user
+                                      00002H    00000H
+                  @@CALT   boot_main
+                                      00002H    00000H
+                  @@CALT   boot_systeminit
+                                      00002H    00000H
+                  @@CALT   boot_wdt   00002H    00000H
+                  @@CALT   boot_wdt_user
+                                      00002H    00000H
+                  @@CALT   boot_fsl_api
+                                      00002H    00000H
+                  @@CALT   boot_pfdl
+                                      00002H    00000H
+         ??NMIROM                     00002H    00002H  CSEG
+         @@VECT04                     00004H    00002H  CSEG AT
+                  @@VECT04 @vect04    00004H    00002H
+         @@VECT06                     00006H    00002H  CSEG AT
+                  @@VECT06 @vect06    00006H    00002H
+         @@VECT08                     00008H    00002H  CSEG AT
+                  @@VECT08 @vect08    00008H    00002H
+         @@VECT0A                     0000AH    00002H  CSEG AT
+                  @@VECT0A @vect0a    0000AH    00002H
+         @@VECT0C                     0000CH    00002H  CSEG AT
+                  @@VECT0C @vect0c    0000CH    00002H
+         @@VECT0E                     0000EH    00002H  CSEG AT
+                  @@VECT0E @vect0e    0000EH    00002H
+         @@VECT10                     00010H    00002H  CSEG AT
+                  @@VECT10 @vect10    00010H    00002H
+         @@VECT12                     00012H    00002H  CSEG AT
+                  @@VECT12 @vect12    00012H    00002H
+         @@VECT14                     00014H    00002H  CSEG AT
+                  @@VECT14 @vect14    00014H    00002H
+         @@VECT16                     00016H    00002H  CSEG AT
+                  @@VECT16 @vect16    00016H    00002H
+         @@VECT18                     00018H    00002H  CSEG AT
+                  @@VECT18 @vect18    00018H    00002H
+         @@VECT1A                     0001AH    00002H  CSEG AT
+                  @@VECT1A @vect1a    0001AH    00002H
+         @@VECT1C                     0001CH    00002H  CSEG AT
+                  @@VECT1C @vect1c    0001CH    00002H
+         @@VECT1E                     0001EH    00002H  CSEG AT
+                  @@VECT1E @vect1e    0001EH    00002H
+         @@VECT20                     00020H    00002H  CSEG AT
+                  @@VECT20 @vect20    00020H    00002H
+         @@VECT22                     00022H    00002H  CSEG AT
+                  @@VECT22 @vect22    00022H    00002H
+         @@VECT24                     00024H    00002H  CSEG AT
+                  @@VECT24 @vect24    00024H    00002H
+         @@VECT26                     00026H    00002H  CSEG AT
+                  @@VECT26 @vect26    00026H    00002H
+         @@VECT28                     00028H    00002H  CSEG AT
+                  @@VECT28 @vect28    00028H    00002H
+         @@VECT2A                     0002AH    00002H  CSEG AT
+                  @@VECT2A @vect2a    0002AH    00002H
+         @@VECT2C                     0002CH    00002H  CSEG AT
+                  @@VECT2C @vect2c    0002CH    00002H
+         @@VECT2E                     0002EH    00002H  CSEG AT
+                  @@VECT2E @vect2e    0002EH    00002H
+         @@VECT30                     00030H    00002H  CSEG AT
+                  @@VECT30 @vect30    00030H    00002H
+         @@VECT32                     00032H    00002H  CSEG AT
+                  @@VECT32 @vect32    00032H    00002H
+         @@VECT34                     00034H    00002H  CSEG AT
+                  @@VECT34 @vect34    00034H    00002H
+         @@VECT36                     00036H    00002H  CSEG AT
+                  @@VECT36 @vect36    00036H    00002H
+         @@VECT38                     00038H    00002H  CSEG AT
+                  @@VECT38 @vect38    00038H    00002H
+         @@VECT3A                     0003AH    00002H  CSEG AT
+                  @@VECT3A @vect3a    0003AH    00002H
+         @@VECT3C                     0003CH    00002H  CSEG AT
+                  @@VECT3C @vect3c    0003CH    00002H
+         @@VECT3E                     0003EH    00002H  CSEG AT
+                  @@VECT3E @vect3e    0003EH    00002H
+         @@VECT40                     00040H    00002H  CSEG AT
+                  @@VECT40 @vect40    00040H    00002H
+         @@VECT42                     00042H    00002H  CSEG AT
+                  @@VECT42 @vect42    00042H    00002H
+         @@VECT44                     00044H    00002H  CSEG AT
+                  @@VECT44 @vect44    00044H    00002H
+         @@VECT46                     00046H    00002H  CSEG AT
+                  @@VECT46 @vect46    00046H    00002H
+         @@VECT48                     00048H    00002H  CSEG AT
+                  @@VECT48 @vect48    00048H    00002H
+         @@VECT4A                     0004AH    00002H  CSEG AT
+                  @@VECT4A @vect4a    0004AH    00002H
+         @@VECT4C                     0004CH    00002H  CSEG AT
+                  @@VECT4C @vect4c    0004CH    00002H
+         @@VECT4E                     0004EH    00002H  CSEG AT
+                  @@VECT4E @vect4e    0004EH    00002H
+         @@VECT50                     00050H    00002H  CSEG AT
+                  @@VECT50 @vect50    00050H    00002H
+         @@VECT52                     00052H    00002H  CSEG AT
+                  @@VECT52 @vect52    00052H    00002H
+         @@VECT54                     00054H    00002H  CSEG AT
+                  @@VECT54 @vect54    00054H    00002H
+         @@VECT56                     00056H    00002H  CSEG AT
+                  @@VECT56 @vect56    00056H    00002H
+         @@VECT58                     00058H    00002H  CSEG AT
+                  @@VECT58 @vect58    00058H    00002H
+         @@VECT5A                     0005AH    00002H  CSEG AT
+                  @@VECT5A @vect5a    0005AH    00002H
+         @@VECT5C                     0005CH    00002H  CSEG AT
+                  @@VECT5C @vect5c    0005CH    00002H
+         @@VECT5E                     0005EH    00002H  CSEG AT
+                  @@VECT5E @vect5e    0005EH    00002H
+         @@VECT60                     00060H    00002H  CSEG AT
+                  @@VECT60 @vect60    00060H    00002H
+         @@VECT62                     00062H    00002H  CSEG AT
+                  @@VECT62 @vect62    00062H    00002H
+         @@VECT64                     00064H    00002H  CSEG AT
+                  @@VECT64 @vect64    00064H    00002H
+         @@VECT66                     00066H    00002H  CSEG AT
+                  @@VECT66 @vect66    00066H    00002H
+         @@VECT68                     00068H    00002H  CSEG AT
+                  @@VECT68 @vect68    00068H    00002H
+         @@VECT6A                     0006AH    00002H  CSEG AT
+                  @@VECT6A @vect6a    0006AH    00002H
+         @@VECT6C                     0006CH    00002H  CSEG AT
+                  @@VECT6C @vect6c    0006CH    00002H
+         @@VECT6E                     0006EH    00002H  CSEG AT
+                  @@VECT6E @vect6e    0006EH    00002H
+         @@VECT70                     00070H    00002H  CSEG AT
+                  @@VECT70 @vect70    00070H    00002H
+         @@VECT72                     00072H    00002H  CSEG AT
+                  @@VECT72 @vect72    00072H    00002H
+         @@VECT74                     00074H    00002H  CSEG AT
+                  @@VECT74 @vect74    00074H    00002H
+         @@VECT76                     00076H    00002H  CSEG AT
+                  @@VECT76 @vect76    00076H    00002H
+         @@VECT78                     00078H    00002H  CSEG AT
+                  @@VECT78 @vect78    00078H    00002H
+         @@VECT7A                     0007AH    00002H  CSEG AT
+                  @@VECT7A @vect7a    0007AH    00002H
+         @@VECT7C                     0007CH    00002H  CSEG AT
+                  @@VECT7C @vect7c    0007CH    00002H
+         @@VECT7E                     0007EH    00002H  CSEG AT
+                  @@VECT7E @vect7e    0007EH    00002H
+* gap *                               00080H    00040H
+         ?CSEGOB0                     000C0H    00004H  CSEG OPT_BYTE
+         @@CODE                       000C4H    00000H  CSEG BASE
+                  @@CODE   boot_cgc   000C4H    00000H
+                  @@CODE   boot_cgc_user
+                                      000C4H    00000H
+                  @@CODE   boot_main
+                                      000C4H    00000H
+                  @@CODE   boot_systeminit
+                                      000C4H    00000H
+                  @@CODE   boot_wdt   000C4H    00000H
+                  @@CODE   boot_wdt_user
+                                      000C4H    00000H
+                  @@CODE   boot_fsl_api
+                                      000C4H    00000H
+                  @@CODE   boot_pfdl
+                                      000C4H    00000H
+         @@BASE                       000C4H    00000H  CSEG BASE
+                  @@BASE   boot_cgc   000C4H    00000H
+                  @@BASE   boot_cgc_user
+                                      000C4H    00000H
+                  @@BASE   boot_main
+                                      000C4H    00000H
+                  @@BASE   boot_systeminit
+                                      000C4H    00000H
+                  @@BASE   boot_wdt   000C4H    00000H
+                  @@BASE   boot_wdt_user
+                                      000C4H    00000H
+                  @@BASE   boot_fsl_api
+                                      000C4H    00000H
+                  @@BASE   boot_pfdl
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG PAGE64KP
+                  @@CNSTL  @cstart    000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_cgc   000C4H    00000H
+         @@CNSTL                      000C4H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_cgc_user
+                                      000C4H    00000H
+         @@CNSTL                      000C4H    00004H  CSEG PAGE64KP
+                  @@CNSTL  boot_main
+                                      000C4H    00004H
+         @@CNSTL                      000C8H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_systeminit
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_wdt   000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_wdt_user
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_fsl_api
+                                      000C8H    00000H
+         @@CNSTL                      000C8H    00000H  CSEG PAGE64KP
+                  @@CNSTL  boot_pfdl
+                                      000C8H    00000H
+         @@R_INIT                     000C8H    00000H  CSEG UNIT64KP
+                  @@R_INIT @cstart    000C8H    00000H
+                  @@R_INIT boot_cgc   000C8H    00000H
+                  @@R_INIT boot_cgc_user
+                                      000C8H    00000H
+                  @@R_INIT boot_main
+                                      000C8H    00000H
+                  @@R_INIT boot_systeminit
+                                      000C8H    00000H
+                  @@R_INIT boot_wdt   000C8H    00000H
+                  @@R_INIT boot_wdt_user
+                                      000C8H    00000H
+                  @@R_INIT boot_fsl_api
+                                      000C8H    00000H
+                  @@R_INIT boot_pfdl
+                                      000C8H    00000H
+                  @@R_INIT @rom       000C8H    00000H
+         @@RLINIT                     000C8H    00000H  CSEG UNIT64KP
+                  @@RLINIT @cstart    000C8H    00000H
+                  @@RLINIT boot_cgc   000C8H    00000H
+                  @@RLINIT boot_cgc_user
+                                      000C8H    00000H
+                  @@RLINIT boot_main
+                                      000C8H    00000H
+                  @@RLINIT boot_systeminit
+                                      000C8H    00000H
+                  @@RLINIT boot_wdt   000C8H    00000H
+                  @@RLINIT boot_wdt_user
+                                      000C8H    00000H
+                  @@RLINIT boot_fsl_api
+                                      000C8H    00000H
+                  @@RLINIT boot_pfdl
+                                      000C8H    00000H
+                  @@RLINIT @rom       000C8H    00000H
+         @@R_INIS                     000C8H    00000H  CSEG UNIT64KP
+                  @@R_INIS @cstart    000C8H    00000H
+                  @@R_INIS boot_cgc   000C8H    00000H
+                  @@R_INIS boot_cgc_user
+                                      000C8H    00000H
+                  @@R_INIS boot_main
+                                      000C8H    00000H
+                  @@R_INIS boot_systeminit
+                                      000C8H    00000H
+                  @@R_INIS boot_wdt   000C8H    00000H
+                  @@R_INIS boot_wdt_user
+                                      000C8H    00000H
+                  @@R_INIS boot_fsl_api
+                                      000C8H    00000H
+                  @@R_INIS boot_pfdl
+                                      000C8H    00000H
+                  @@R_INIS @rom       000C8H    00000H
+* gap *                               000C8H    00006H
+         ?OCDSTAD                     000CEH    0000AH  CSEG
+         @@LCODE                      000D8H    00107H  CSEG BASE
+                  @@LCODE  @cstart    000D8H    000AAH
+                  @@LCODE  @ladd      00182H    0000FH
+                  @@LCODE  @llsh      00191H    0001BH
+                  @@LCODE  @lursh     001ACH    0001FH
+                  @@LCODE  @lbor      001CBH    00014H
+         @@CODEL                      001DFH    006CFH  CSEG
+                  @@CODEL  boot_cgc   001DFH    00017H
+                  @@CODEL  boot_cgc_user
+                                      001F6H    00005H
+                  @@CODEL  boot_main
+                                      001FBH    002CCH
+                  @@CODEL  boot_systeminit
+                                      004C7H    00024H
+                  @@CODEL  boot_wdt   004EBH    0000BH
+                  @@CODEL  boot_wdt_user
+                                      004F6H    00000H
+                  @@CODEL  boot_fsl_api
+                                      004F6H    001EDH
+                  @@CODEL  boot_pfdl
+                                      006E3H    001CBH
+         FSL_FCD                      008AEH    000ADH  CSEG UNIT64KP
+                  FSL_FCD  fsl_f_init
+                                      008AEH    00062H
+                  FSL_FCD  fsl_f_open
+                                      00910H    00005H
+                  FSL_FCD  fsl_f_close
+                                      00916H    00005H
+                  FSL_FCD  fsl_f_cr_int
+                                      0091CH    00015H
+                  FSL_FCD  fsl_f_pfunc
+                                      00932H    00029H
+* gap *                               0095BH    00001H
+         FSL_BCD                      0095CH    00100H  CSEG UNIT64KP
+                  FSL_BCD  fsl_b_common
+                                      0095CH    00100H
+         FSL_RCD                      00A5CH    00042H  CSEG UNIT64KP
+                  FSL_RCD  fsl_r_std_cmd
+                                      00A5CH    0001AH
+                  FSL_RCD  fsl_r_check_flow
+                                      00A76H    00028H
+         PFDL_COD                     00A9EH    00097H  CSEG UNIT64KP
+                  PFDL_COD pfdl       00A9EH    00097H
+         @@LCODEL                     00B35H    00045H  CSEG
+                  @@LCODEL @hdwinit   00B35H    00001H
+                  @@LCODEL @stkinit   00B36H    00044H
+* gap *                               00B7AH    01286H
+         ??OCDROM                     01E00H    00200H  CSEG
+
+  MEMORY=RAM
+  BASE ADDRESS=FF300H   SIZE=00B20H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+         @@DATA                       FF300H    000CAH  DSEG BASEP
+                  @@DATA   @cstart    FF300H    000BAH
+                  @@DATA   boot_cgc   FF3BAH    00000H
+                  @@DATA   boot_cgc_user
+                                      FF3BAH    00000H
+                  @@DATA   boot_main
+                                      FF3BAH    00000H
+                  @@DATA   boot_systeminit
+                                      FF3BAH    00000H
+                  @@DATA   boot_wdt   FF3BAH    00000H
+                  @@DATA   boot_wdt_user
+                                      FF3BAH    00000H
+                  @@DATA   boot_fsl_api
+                                      FF3BAH    00002H
+                  @@DATA   boot_pfdl
+                                      FF3BCH    0000EH
+                  @@DATA   @rom       FF3CAH    00000H
+         @@INIT                       FF3CAH    00000H  DSEG BASEP
+                  @@INIT   @cstart    FF3CAH    00000H
+                  @@INIT   boot_cgc   FF3CAH    00000H
+                  @@INIT   boot_cgc_user
+                                      FF3CAH    00000H
+                  @@INIT   boot_main
+                                      FF3CAH    00000H
+                  @@INIT   boot_systeminit
+                                      FF3CAH    00000H
+                  @@INIT   boot_wdt   FF3CAH    00000H
+                  @@INIT   boot_wdt_user
+                                      FF3CAH    00000H
+                  @@INIT   boot_fsl_api
+                                      FF3CAH    00000H
+                  @@INIT   boot_pfdl
+                                      FF3CAH    00000H
+                  @@INIT   @rom       FF3CAH    00000H
+         @@INIS                       FF3CAH    00000H  DSEG UNITP
+                  @@INIS   @cstart    FF3CAH    00000H
+                  @@INIS   boot_cgc   FF3CAH    00000H
+                  @@INIS   boot_cgc_user
+                                      FF3CAH    00000H
+                  @@INIS   boot_main
+                                      FF3CAH    00000H
+                  @@INIS   boot_systeminit
+                                      FF3CAH    00000H
+                  @@INIS   boot_wdt   FF3CAH    00000H
+                  @@INIS   boot_wdt_user
+                                      FF3CAH    00000H
+                  @@INIS   boot_fsl_api
+                                      FF3CAH    00000H
+                  @@INIS   boot_pfdl
+                                      FF3CAH    00000H
+                  @@INIS   @rom       FF3CAH    00000H
+         @@DATS                       FF3CAH    00000H  DSEG UNITP
+                  @@DATS   @cstart    FF3CAH    00000H
+                  @@DATS   boot_cgc   FF3CAH    00000H
+                  @@DATS   boot_cgc_user
+                                      FF3CAH    00000H
+                  @@DATS   boot_main
+                                      FF3CAH    00000H
+                  @@DATS   boot_systeminit
+                                      FF3CAH    00000H
+                  @@DATS   boot_wdt   FF3CAH    00000H
+                  @@DATS   boot_wdt_user
+                                      FF3CAH    00000H
+                  @@DATS   boot_fsl_api
+                                      FF3CAH    00000H
+                  @@DATS   boot_pfdl
+                                      FF3CAH    00000H
+                  @@DATS   @rom       FF3CAH    00000H
+         @@INITL                      FF3CAH    00000H  DSEG UNIT64KP
+                  @@INITL  @cstart    FF3CAH    00000H
+                  @@INITL  boot_cgc   FF3CAH    00000H
+                  @@INITL  boot_cgc_user
+                                      FF3CAH    00000H
+                  @@INITL  boot_main
+                                      FF3CAH    00000H
+                  @@INITL  boot_systeminit
+                                      FF3CAH    00000H
+                  @@INITL  boot_wdt   FF3CAH    00000H
+                  @@INITL  boot_wdt_user
+                                      FF3CAH    00000H
+                  @@INITL  boot_fsl_api
+                                      FF3CAH    00000H
+                  @@INITL  boot_pfdl
+                                      FF3CAH    00000H
+                  @@INITL  @rom       FF3CAH    00000H
+         @@DATAL                      FF3CAH    00004H  DSEG UNIT64KP
+                  @@DATAL  @cstart    FF3CAH    00000H
+                  @@DATAL  boot_cgc   FF3CAH    00000H
+                  @@DATAL  boot_cgc_user
+                                      FF3CAH    00000H
+                  @@DATAL  boot_main
+                                      FF3CAH    00000H
+                  @@DATAL  boot_systeminit
+                                      FF3CAH    00000H
+                  @@DATAL  boot_wdt   FF3CAH    00000H
+                  @@DATAL  boot_wdt_user
+                                      FF3CAH    00000H
+                  @@DATAL  boot_fsl_api
+                                      FF3CAH    00004H
+                  @@DATAL  boot_pfdl
+                                      FF3CEH    00000H
+                  @@DATAL  @rom       FF3CEH    00000H
+         @@BITS                       FF3CEH    00000H  BSEG
+                  @@BITS   @cstart    FF3CEH.0  00000H.0
+                  @@BITS   boot_cgc   FF3CEH.0  00000H.0
+                  @@BITS   boot_cgc_user
+                                      FF3CEH.0  00000H.0
+                  @@BITS   boot_main
+                                      FF3CEH.0  00000H.0
+                  @@BITS   boot_systeminit
+                                      FF3CEH.0  00000H.0
+                  @@BITS   boot_wdt   FF3CEH.0  00000H.0
+                  @@BITS   boot_wdt_user
+                                      FF3CEH.0  00000H.0
+                  @@BITS   boot_fsl_api
+                                      FF3CEH.0  00000H.0
+                  @@BITS   boot_pfdl
+                                      FF3CEH.0  00000H.0
+* gap *                               FF3CEH    00A52H
+
+  MEMORY=RAM_SADDR
+  BASE ADDRESS=FFE20H   SIZE=000E0H
+         OUTPUT   INPUT    INPUT      BASE      SIZE
+         SEGMENT  SEGMENT  MODULE     ADDRESS
+* gap *                               FFE20H    000B8H
+         @@RTARG0                     FFED8H    00008H  DSEG AT
+                  @@RTARG0 @RTARG0    FFED8H    00008H
+* gap *                               FFEE0H    00020H
+
+
+ Target chip : R5F100LJ
+ Device file : V1.14
+

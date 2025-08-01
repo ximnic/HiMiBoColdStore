@@ -1,0 +1,23 @@
+[Folders]
+..+AFw-=1
+
+[Open Files]
+Active File Display Mode="1"
+Active File Index="2"
+Open File Line0="0"
+Open File Line1="1025"
+Open File Line2="6058"
+Open File Pos0="0"
+Open File Pos1="1033"
+Open File Pos2="9155"
+Open File Window Pos0="0,1,-1,-1,-1,-1,5,27,908,610"
+Open File Window Pos1="0,1,-1,-1,-1,-1,5,27,908,610"
+Open File Window Pos2="0,1,-1,-1,-1,-1,5,27,1107,610"
+Open File0="..\boot_fsl_fdl_64K.dr"
+Open File1="..\fsl_lib\boot_fsl_api.h"
+Open File2="..\fsl_lib\boot_fsl_api.c"
+Remember Files="1"
+
+[Project Information]
+Project Start=E507060001001C00100011000900000039
+Working Time=27554
